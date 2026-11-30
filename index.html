@@ -800,7 +800,7 @@ td .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;fon
             <div class="hero-note" id="heroNote">-</div>
           </div>
           <div class="hero-stats">
-            <div class="hero-stat"><div class="eyebrow">ดอกเบี้ยคงเหลือรวม</div><div class="v num" id="heroInterest">-</div><div class="s">หลังหักจ่ายรอบนี้</div></div>
+            <div class="hero-stat"><div class="eyebrow" id="heroIntLabel">ดอกเบี้ยคงเหลือรวม</div><div class="v num" id="heroInterest">-</div><div class="s" id="heroIntSub">หลังหักจ่ายรอบนี้</div></div>
             <div class="hero-stat"><div class="eyebrow">ยอดผ่อนรอบนี้</div><div class="v num" id="heroPay">-</div><div class="s" id="heroPaySplit">-</div></div>
             <div class="hero-stat"><div class="eyebrow" id="heroPayoffLabel">คาดว่าจะหมดหนี้ (แผนปกติ)</div><div class="v gold" id="heroPayoff">-</div><div class="s" id="heroPayoffIn">-</div></div>
           </div>
@@ -913,6 +913,11 @@ td .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;fon
             <div class="acc-ico" style="background:var(--gold-soft);color:var(--gold)"><svg class="i"><use href="#i-layers"/></svg></div>
             <div style="flex:1"><div style="font-weight:600">เปิดใช้งานการจำลองประนอมหนี้</div><div class="muted" style="font-size:13px" id="restrStatusText">ปิดอยู่ — เปิดเพื่อแก้ไขและดูผลวิเคราะห์</div></div>
             <label class="switch"><input type="checkbox" data-bind="restructure.enabled" aria-label="เปิดใช้งานประนอมหนี้"><span class="track"></span></label>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)">
+            <div class="acc-ico" style="background:var(--good-soft);color:var(--good)"><svg class="i"><use href="#i-check"/></svg></div>
+            <div style="flex:1"><div style="font-weight:600">ผ่อนครบทุกงวดไม่ขาด → ยกดอกเบี้ยที่พักไว้</div><div class="muted" style="font-size:13px">ระหว่างโครงการ ดอกเบี้ยถูกพักไว้ ถ้าจ่ายครบทุกงวดตามเงื่อนไข ดอกเบี้ยที่พักจะไม่นำมาคิด ถือว่าไม่มีดอกเบี้ยมาก่อน</div></div>
+            <label class="switch"><input type="checkbox" data-bind="restructure.waive" aria-label="ยกดอกเบี้ยพักเมื่อผ่อนครบ"><span class="track"></span></label>
           </div>
         </div>
         <div class="grid g-2" id="restrForms">
@@ -1511,8 +1516,14 @@ function readLog_(n) {
   'use strict';
 
   /* ================= App version & changelog ================= */
-  const APP_VERSION = '2.4.0';
+  const APP_VERSION = '2.4.1';
   const CHANGELOG = [
+    { version: '2.4.1', date: '2026-11-30', notes: [
+      'มีเวอร์ชันใหม่ แอปจะบันทึกข้อมูลแล้วรีเฟรชเป็นเวอร์ชันล่าสุดให้อัตโนมัติ ไม่ต้องกดอัปเดตเอง',
+      'ตรวจหาเวอร์ชันใหม่ทุกครั้งที่เปิด/สลับกลับมาที่แอป และทุก 5 นาที',
+      'ไฟล์ของแอปตรวจกับเซิร์ฟเวอร์ทุกครั้ง ไม่ค้างเวอร์ชันเก่าในแคช',
+      'โครงการประนอมหนี้: ดอกเบี้ยที่พักไว้จะไม่นำมาคิดเมื่อผ่อนครบทุกงวดไม่ขาด — หน้าภาพรวม รายงาน และเครื่องคำนวณแสดง “ยอดหนี้ที่ต้องจ่ายจริง” และตัดดอกเบี้ยพักเป็น 0 เมื่อจบโครงการ (ปิดได้ที่แท็บประนอมหนี้)'
+    ]},
     { version: '2.4.0', date: '2026-11-30', notes: [
       'แท็บใหม่ “คำนวณ”: เลือกเดือนและปี พ.ศ. แล้วดูว่ายอดเงินต้น ดอกเบี้ยค้าง และยอดปิดบัญชีจะเหลือเท่าไหร่ แยกบ้าน / หอ พร้อมตารางคาดการณ์รายเดือน และลองโปะเพิ่มได้',
       'เครื่องคำนวณรีเทนชั่น / รีไฟแนนซ์: ยอดจะเหลือเท่าไหร่หลัง 1 ปีและ 3 ปี ค่างวดใหม่ ค่าใช้จ่าย จุดคุ้มทุน และขั้นตอนที่ต้องทำ พร้อมเตือนเมื่อยังอยู่ในโครงการประนอมหนี้',
@@ -1670,6 +1681,7 @@ function readLog_(n) {
     history: [],
     restructure: {
       enabled: false,
+      waive: true, // ผ่อนครบทุกงวดไม่ขาด → ยกดอกเบี้ยที่พักไว้ทั้งหมด
       house: { name: 'คุณสู้เราช่วย', rate: 0, periods: [{ startMonth: 10, startYear: 2568, years: 3, months: 0, payment: 8500 }] },
       dorm: { name: 'คุณสู้เราช่วย', rate: 0, periods: [{ startMonth: 1, startYear: 2569, years: 1, months: 0, payment: 10000 }] }
     },
@@ -1702,6 +1714,7 @@ function readLog_(n) {
     const r = raw.restructure;
     if (r && typeof r === 'object') {
       s.restructure.enabled = !!r.enabled;
+      s.restructure.waive = r.waive !== false;
       ['house', 'dorm'].forEach((k) => {
         if (r[k]) {
           s.restructure[k].name = r[k].name != null ? String(r[k].name) : s.restructure[k].name;
@@ -1737,6 +1750,7 @@ function readLog_(n) {
     ma.forEach((v, k) => { if (!mb.has(k)) out.push(`ลบประวัติงวด ${thDate(k)}`); });
     const ra = a.restructure, rb = b.restructure;
     if (ra.enabled !== rb.enabled) out.push(`โครงการประนอมหนี้: ${rb.enabled ? 'เปิด' : 'ปิด'}ใช้งาน`);
+    if (ra.waive !== rb.waive) out.push(`ยกดอกเบี้ยพักเมื่อผ่อนครบ: ${rb.waive ? 'เปิด' : 'ปิด'}`);
     ['house', 'dorm'].forEach((acc) => {
       if (ra[acc].name !== rb[acc].name) out.push(`ชื่อโครงการ (${A_LABEL[acc]}): “${ra[acc].name}” → “${rb[acc].name}”`);
       if (n(ra[acc].rate) !== n(rb[acc].rate)) out.push(`ดอกเบี้ยพิเศษ (${A_LABEL[acc]}): ${ra[acc].rate}% → ${rb[acc].rate}%`);
@@ -1810,7 +1824,8 @@ function readLog_(n) {
       const remI = Math.max(0, a.interest + a.principal * a.rate / 1200 - a.payInterest);
       const normal = simulate(remP, a, null, startIdx);
       const restr = s.restructure.enabled ? simulate(remP, a, s.restructure[k], startIdx) : null;
-      acc[k] = { ...a, remP, remI, pay: a.payPrincipal + a.payInterest, normal, restr };
+      const suspI = isSusp(k, startIdx) ? remI : 0; // ดอกเบี้ยพัก: ยกให้เมื่อผ่อนครบตามโครงการ
+      acc[k] = { ...a, remP, remI, suspI, pay: a.payPrincipal + a.payInterest, normal, restr };
     });
     const h = acc.house, d = acc.dorm;
     const maxMonths = (x, y) => (x == null || y == null ? null : Math.max(x, y));
@@ -1820,6 +1835,7 @@ function readLog_(n) {
     const paidPrincipal = Math.max(0, baselineP - totalRemP);
     const histPaid = s.history.reduce((t, x) => t + x.house.payPrincipal + x.house.payInterest + x.dorm.payPrincipal + x.dorm.payInterest, 0);
     const res = {
+      totalSuspI: h.suspI + d.suspI,
       startIdx, acc, totalRemP, totalRemI: h.remI + d.remI, totalPay: h.pay + d.pay,
       baselineP, paidPrincipal, pct: baselineP > 0 ? paidPrincipal / baselineP : 0, histPaid,
       normalMonths: maxMonths(h.normal.months, d.normal.months),
@@ -1994,6 +2010,8 @@ function readLog_(n) {
     renderGreeting();
     $('#heroNote').textContent = `ชำระเงินต้นแล้ว ${(C.pct * 100).toFixed(2)}% (${baht(C.paidPrincipal, 0)}) จากยอดตั้งต้น ${baht(C.baselineP, 0)}` + (state.history.length ? ` · บันทึกแล้ว ${state.history.length} งวด` : '');
     countTo($('#heroInterest'), C.totalRemI, (v) => baht(v), 'heroInterest');
+    $('#heroIntLabel').textContent = C.totalSuspI > 0.005 ? 'ดอกเบี้ยพักรวม' : 'ดอกเบี้ยคงเหลือรวม';
+    $('#heroIntSub').textContent = C.totalSuspI > 0.005 ? (C.totalRemI - C.totalSuspI > 0.5 ? `ยกให้ถ้าผ่อนครบ · ต้องจ่ายจริง ${baht(C.totalRemI - C.totalSuspI, 0)}` : 'ยกให้ทั้งหมดถ้าผ่อนครบทุกงวด') : 'หลังหักจ่ายรอบนี้';
     countTo($('#heroPay'), C.totalPay, (v) => baht(v), 'heroPay');
     $('#heroPaySplit').textContent = `ต้น ${fmt(cur.house.payPrincipal + cur.dorm.payPrincipal, 0)} · ดอก ${fmt(cur.house.payInterest + cur.dorm.payInterest, 0)}`;
     const pm = on ? C.restrMonths : C.normalMonths, pr = on ? C.restrReason : C.normalReason;
@@ -2013,7 +2031,7 @@ function readLog_(n) {
           <span class="chip ${k}">${a.rate}% ต่อปี</span></div>
         <div class="eyebrow" style="text-transform:none;letter-spacing:0">เงินต้นคงเหลือล่าสุด</div>
         <div class="acc-amount num" data-count="acc-${k}">${baht(countMem['acc-' + k] || 0)}</div>
-        <div class="kv"><span>ดอกเบี้ยคงเหลือ</span><span class="num c-warn">${baht(a.remI)}</span></div>
+        <div class="kv"><span>${a.suspI > 0.005 ? 'ดอกเบี้ยพัก (ยกให้ถ้าผ่อนครบ)' : 'ดอกเบี้ยคงเหลือ'}</span><span class="num ${a.suspI > 0.005 ? 'muted' : 'c-warn'}" ${a.suspI > 0.005 ? 'style="text-decoration:line-through"' : ''}>${baht(a.remI)}</span></div>
         <div class="kv"><span>จ่ายรอบนี้ (ต้น / ดอก)</span><span class="num c-good">${fmt(a.payPrincipal, 0)} / ${fmt(a.payInterest, 0)}</span></div>
         <div class="kv"><span>คาดหมดหนี้${on ? ' (ประนอม)' : ''}</span><span>${payoff}</span></div>
         <div class="bar"><span style="width:${share.toFixed(1)}%;background:var(--${k})"></span></div>
@@ -2080,7 +2098,8 @@ function readLog_(n) {
       row('อัตราดอกเบี้ยต่อปี', h.rate + '%', d.rate + '%', 'แยกตามบัญชี') +
       row('ยอดชำระประจำงวด (ต้น / ดอก)', `${fmt(h.payPrincipal, 0)} / ${fmt(h.payInterest, 0)}`, `${fmt(d.payPrincipal, 0)} / ${fmt(d.payInterest, 0)}`, baht(C.totalPay) + ' /เดือน', 'c-good') +
       row('เงินต้นคงเหลือหลังหักจ่าย', baht(h.remP), baht(d.remP), baht(C.totalRemP), 'c-gold') +
-      row('ดอกเบี้ยคงเหลือหลังหักจ่าย', baht(h.remI), baht(d.remI), baht(C.totalRemI)) +
+      row(C.totalSuspI > 0.005 ? 'ดอกเบี้ยพักไว้ (ยกให้เมื่อผ่อนครบทุกงวด)' : 'ดอกเบี้ยคงเหลือหลังหักจ่าย', baht(h.remI), baht(d.remI), baht(C.totalRemI)) +
+      (C.totalSuspI > 0.005 ? row('ยอดหนี้ที่ต้องจ่ายจริง (ผ่อนครบตามโครงการ)', baht(h.remP + h.remI - h.suspI), baht(d.remP + d.remI - d.suspI), baht(C.totalRemP + C.totalRemI - C.totalSuspI), 'c-good') : '') +
       row('คาดหมดหนี้ (แผนปกติ)', payoff(h.normal), payoff(d.normal), tot(C.normalMonths, C.normalReason)) +
       row('ดอกเบี้ยรวมที่ต้องจ่าย (แผนปกติ)', h.normal.totalInt == null ? '-' : baht(h.normal.totalInt, 0), d.normal.totalInt == null ? '-' : baht(d.normal.totalInt, 0), C.normalInt == null ? '-' : baht(C.normalInt, 0));
     if (state.restructure.enabled) {
@@ -2194,6 +2213,13 @@ function readLog_(n) {
     }).filter((p) => p.e > p.s).sort((a, b) => a.s - b.s);
   }
 
+  // เดือน idx ยังอยู่ระหว่างโครงการ (ดอกเบี้ยค้างทั้งหมดเป็นดอกเบี้ยพัก ซึ่งจะยกให้เมื่อผ่อนครบ)
+  function isSusp(k, idx) {
+    if (!state.restructure.enabled || state.restructure.waive === false) return false;
+    const ps = planPeriods(k);
+    return ps.length > 0 && idx < Math.max(...ps.map((p) => p.e));
+  }
+
   // เดินบัญชีรายเดือนจากรอบปัจจุบันถึงเดือน toIdx: แยกเงินต้นและดอกเบี้ยค้าง
   // - ช่วงประนอม: ค่างวดตัดดอกเบี้ยอัตราพิเศษก่อน ที่เหลือตัดเงินต้น ส่วนดอกเบี้ยอัตราปกติยังเดินและพักไว้เป็นดอกเบี้ยค้าง
   // - ช่วงปกติ: ใช้ยอดจ่ายตัดต้น/ตัดดอกที่กรอกไว้ หรือหลังจบโครงการผ่อนต่อด้วยค่างวดช่วงสุดท้าย (จ่ายดอกเบี้ยของเดือนครบ)
@@ -2203,9 +2229,13 @@ function readLog_(n) {
     const ps = planPeriods(k);
     const lastEnd = ps.length ? Math.max(...ps.map((p) => p.e)) : null;
     const lastPay = ps.length ? ps.reduce((x, p) => (p.e > x.e ? p : x)).pay : 0;
-    let P = C.acc[k].remP, I = C.acc[k].remI, cumP = 0, cumI = 0, noPay = 0, paidOffIdx = P <= 0.005 ? C.startIdx : null;
+    let P = C.acc[k].remP, I = C.acc[k].remI, cumP = 0, cumI = 0, noPay = 0, paidOffIdx = P <= 0.005 ? C.startIdx : null, waived = 0, waivedIdx = null;
+    const waive = state.restructure.waive !== false && lastEnd != null;
     const rows = [];
     for (let idx = C.startIdx + 1; idx <= toIdx && rows.length < 720; idx++) {
+      // จบโครงการโดยผ่อนครบทุกงวด → ยกดอกเบี้ยที่พักไว้ทั้งหมด
+      let wv = 0;
+      if (waive && idx === lastEnd && I > 0.005) { wv = I; waived = I; waivedIdx = idx; I = 0; }
       if (P <= 0.005 && I <= 0.005) break;
       const per = ps.find((p) => idx >= p.s && idx < p.e);
       const accr = P * n(a.rate) / 1200;
@@ -2220,10 +2250,11 @@ function readLog_(n) {
       if (nI < 0) { toI += nI; nI = 0; }
       P -= toP; I = nI; cumP += toP; cumI += toI;
       if (P <= 0.005 && paidOffIdx == null) paidOffIdx = idx;
-      rows.push({ idx, toP, toI, pay: toP + toI, P, I, per: !!per });
+      rows.push({ idx, toP, toI, pay: toP + toI, P, I, per: !!per, wv });
     }
     const last = rows[rows.length - 1];
-    return { rows, P: Math.max(0, P), I: Math.max(0, I), cumP, cumI, pay: last ? last.pay : 0, noPay, paidOffIdx, lastEnd };
+    const endI = Math.max(0, I);
+    return { rows, P: Math.max(0, P), I: endI, S: isSusp(k, toIdx) ? endI : 0, cumP, cumI, pay: last ? last.pay : 0, noPay, paidOffIdx, lastEnd, waived, waivedIdx };
   }
 
   // เดือน/ปี (ภาษาไทย) — value ของปีเป็น ค.ศ. แสดงเป็น พ.ศ.
@@ -2319,25 +2350,28 @@ function readLog_(n) {
       const rec = state.history.find((h) => isoToIdx(h.date) === idx);
       if (!rec) { box.innerHTML = `<div class="empty">ไม่มีประวัติการผ่อนของเดือน ${idxLong(idx)} — เลือกเดือนที่บันทึกไว้ หรือเดือนตั้งแต่ ${idxLong(now)} เป็นต้นไป</div>`; return; }
       kind = 'hist';
-      ['house', 'dorm'].forEach((k) => { const a = rec[k]; acc[k] = { P: Math.max(0, a.principal - a.payPrincipal), I: Math.max(0, a.interest - a.payInterest), pay: a.payPrincipal + a.payInterest, rows: [] }; });
+      ['house', 'dorm'].forEach((k) => { const a = rec[k]; const I0 = Math.max(0, a.interest - a.payInterest); acc[k] = { P: Math.max(0, a.principal - a.payPrincipal), I: I0, S: isSusp(k, idx) ? I0 : 0, pay: a.payPrincipal + a.payInterest, rows: [] }; });
     } else if (idx === now) {
       kind = 'now';
-      ['house', 'dorm'].forEach((k) => { acc[k] = { P: C.acc[k].remP, I: C.acc[k].remI, pay: C.acc[k].pay, rows: [] }; });
+      ['house', 'dorm'].forEach((k) => { acc[k] = { P: C.acc[k].remP, I: C.acc[k].remI, S: C.acc[k].suspI, pay: C.acc[k].pay, rows: [] }; });
     } else {
       kind = 'proj';
       ['house', 'dorm'].forEach((k) => { acc[k] = ledger(k, idx, ex[k]); });
     }
-    const P = acc.house.P + acc.dorm.P, I = acc.house.I + acc.dorm.I;
+    const P = acc.house.P + acc.dorm.P, I = acc.house.I + acc.dorm.I, S = acc.house.S + acc.dorm.S;
+    const waived = (acc.house.waived || 0) + (acc.dorm.waived || 0);
     const badge = { hist: ['good', 'ยอดจริงจากประวัติ'], now: ['good', 'รอบปัจจุบัน'], proj: ['gold', 'คาดการณ์'] }[kind];
     const ahead = idx > now ? `อีก ${duration(idx - now)} จากรอบปัจจุบัน` : idx < now ? `ย้อนหลัง ${duration(now - idx)}` : 'หลังหักจ่ายรอบนี้';
     let html = `<div class="card calc-sum">
       <div class="card-title"><svg class="i"><use href="#i-flag"/></svg>ยอดคงเหลือ ณ ${idxLong(idx)}<span class="spacer"></span><span class="chip ${badge[0]}">${badge[1]}</span></div>
-      <div class="eyebrow" style="text-transform:none;letter-spacing:0">ยอดปิดบัญชีโดยประมาณ (เงินต้น + ดอกเบี้ยค้าง) ทั้ง 2 บัญชี</div>
-      <div class="calc-big num"><span class="cur">฿</span>${fmt(P + I)}</div>
+      <div class="eyebrow" style="text-transform:none;letter-spacing:0">${S > 0.005 ? 'ยอดหนี้ที่ต้องจ่ายจริง ถ้าผ่อนครบทุกงวด (ไม่นับดอกเบี้ยพัก) ทั้ง 2 บัญชี' : 'ยอดปิดบัญชีโดยประมาณ (เงินต้น + ดอกเบี้ยค้าง) ทั้ง 2 บัญชี'}</div>
+      <div class="calc-big num"><span class="cur">฿</span>${fmt(P + I - S)}</div>
       <div class="muted" style="font-size:13px;margin-bottom:16px">${ahead}</div>
+      ${S > 0.005 ? `<div class="notice info" style="margin-bottom:14px"><svg class="i i-sm"><use href="#i-check"/></svg><div>ดอกเบี้ยพัก ${baht(S)} จะไม่นำมาคิดเมื่อผ่อนครบทุกงวดตามโครงการ — ถ้าขาดงวดหรือปิดบัญชีก่อนจบโครงการ อาจต้องจ่ายรวม ${baht(P + I)}</div></div>` : ''}
+      ${waived > 0.005 ? `<div class="notice info" style="margin-bottom:14px"><svg class="i i-sm"><use href="#i-sparkles"/></svg><div>จบโครงการแล้ว ยกดอกเบี้ยพักให้รวม ${baht(waived)} (ถ้าผ่อนครบทุกงวดไม่ขาด)</div></div>` : ''}
       <div class="compare">
         <div class="stat"><div class="eyebrow">เงินต้นคงเหลือรวม</div><div class="v num">${baht(P)}</div><div class="s">${P <= C.totalRemP ? 'ลดลง' : 'เพิ่มขึ้น'} ${baht(Math.abs(C.totalRemP - P), 0)} จากรอบปัจจุบัน</div></div>
-        <div class="stat"><div class="eyebrow">ดอกเบี้ยค้างรวม</div><div class="v num c-warn">${baht(I)}</div><div class="s">${I >= C.totalRemI ? 'เพิ่มขึ้น' : 'ลดลง'} ${baht(Math.abs(I - C.totalRemI), 0)} จากรอบปัจจุบัน</div></div>
+        <div class="stat"><div class="eyebrow">${S > 0.005 ? 'ดอกเบี้ยพักรวม (ยกให้ถ้าผ่อนครบ)' : 'ดอกเบี้ยค้างรวม'}</div><div class="v num c-warn">${baht(I)}</div><div class="s">${I >= C.totalRemI ? 'เพิ่มขึ้น' : 'ลดลง'} ${baht(Math.abs(I - C.totalRemI), 0)} จากรอบปัจจุบัน</div></div>
         <div class="stat"><div class="eyebrow">${kind === 'proj' ? 'จ่ายสะสมถึงเดือนนั้น' : 'ยอดจ่ายเดือนนั้น'}</div><div class="v num c-good">${kind === 'proj' ? baht(acc.house.cumP + acc.house.cumI + acc.dorm.cumP + acc.dorm.cumI, 0) : baht(acc.house.pay + acc.dorm.pay, 0)}</div><div class="s">${kind === 'proj' ? `ตัดต้น ${fmt(acc.house.cumP + acc.dorm.cumP, 0)} · ตัดดอก ${fmt(acc.house.cumI + acc.dorm.cumI, 0)}` : 'รวม 2 บัญชี'}</div></div>
       </div></div>`;
 
@@ -2350,8 +2384,9 @@ function readLog_(n) {
         <div class="acc-head"><div class="acc-ico ${k}"><svg class="i"><use href="#i-${k === 'house' ? 'home' : 'building'}"/></svg></div><div style="flex:1"><div class="acc-name">${ACC_TH[k]}</div><div class="acc-sub">${idxLong(idx)}${ex[k] && kind === 'proj' ? ` · โปะเพิ่ม ${baht(ex[k], 0)}/เดือน` : ''}</div></div><span class="chip ${k}">${state.current[k].rate}% ต่อปี</span></div>
         <div class="eyebrow" style="text-transform:none;letter-spacing:0">เงินต้นคงเหลือ</div>
         <div class="acc-amount num">${baht(a.P)}</div>
-        <div class="kv"><span>ดอกเบี้ยค้าง</span><span class="num c-warn">${baht(a.I)}</span></div>
-        <div class="kv"><span>ยอดปิดบัญชี (ต้น + ดอกค้าง)</span><span class="num strong c-gold">${baht(a.P + a.I)}</span></div>
+        <div class="kv"><span>${a.S > 0.005 ? 'ดอกเบี้ยพัก (ยกให้ถ้าผ่อนครบ)' : 'ดอกเบี้ยค้าง'}</span><span class="num c-warn">${baht(a.I)}</span></div>
+        <div class="kv"><span>${a.S > 0.005 ? 'ยอดหนี้จริงถ้าผ่อนครบ' : 'ยอดปิดบัญชี (ต้น + ดอกค้าง)'}</span><span class="num strong c-gold">${baht(a.P + a.I - (a.S || 0))}</span></div>
+        ${a.waived > 0.005 ? `<div class="kv"><span>ยกดอกเบี้ยพักเมื่อจบโครงการ (${idxShort(a.waivedIdx - 1)})</span><span class="num c-good">${baht(a.waived, 0)}</span></div>` : ''}
         ${extraRow}
         ${kind === 'proj' && a.noPay ? `<div class="notice" style="margin-top:12px"><svg class="i i-sm"><use href="#i-alert"/></svg><div>มี ${a.noPay} เดือนที่ยังไม่มีค่างวด — กรอกยอดจ่ายตัดต้นในแท็บบันทึกงวด หรือตั้งค่างวดในแผนประนอม</div></div>` : ''}
       </div>`;
@@ -2364,7 +2399,7 @@ function readLog_(n) {
       const rows = [];
       for (let i = now + 1; i <= idx; i++) {
         const h = hm.get(i) || { ...z, P: lastH.P, I: lastH.I }, d = dm.get(i) || { ...z, P: lastD.P, I: lastD.I };
-        rows.push(`<tr><td class="strong">${idxShort(i)}${h.per || d.per ? '<span class="tag">ประนอม</span>' : ''}</td>
+        rows.push(`<tr><td class="strong">${idxShort(i)}${h.per || d.per ? '<span class="tag">ประนอม</span>' : ''}${(h.wv || 0) + (d.wv || 0) > 0 ? `<span class="tag">ยกดอกพัก ${fmt((h.wv || 0) + (d.wv || 0), 0)}</span>` : ''}</td>
           <td class="r num two"><span>${fmt(h.pay, 0)}</span><span>${fmt(d.pay, 0)}</span></td>
           <td class="r num two strong"><span>${fmt(h.P)}</span><span>${fmt(d.P)}</span></td>
           <td class="r num two"><span>${fmt(h.I)}</span><span>${fmt(d.I)}</span></td>
@@ -2372,7 +2407,7 @@ function readLog_(n) {
       }
       html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-sheet"/></svg>ตารางคาดการณ์รายเดือน<span class="spacer"></span><span class="legend" style="font-weight:500"><span><i style="background:var(--house)"></i>บ้าน</span><span><i style="background:var(--dorm)"></i>หอ</span></span></div>
         <div class="table-wrap scroll-y"><table><thead><tr><th>เดือน</th><th class="r">ค่างวด</th><th class="r">เงินต้นคงเหลือ</th><th class="r">ดอกเบี้ยค้าง</th><th class="r">รวมต้น + ดอกค้าง</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-        <p class="note">ช่วงโครงการประนอมหนี้: ค่างวดตัดเงินต้นทั้งจำนวน (ตามอัตราดอกเบี้ยพิเศษ) ส่วนดอกเบี้ยอัตราปกติยังเดินและพักไว้เป็น “ดอกเบี้ยค้าง” ตามที่ปรากฏในประวัติจริง — หากผ่อนครบตามเงื่อนไข ธนาคารอาจยกดอกเบี้ยที่พักไว้ให้ ควรสอบถาม ธอส. · ตัวเลขเป็นการประมาณรายเดือน ยอดจริงขึ้นกับจำนวนวันและวันที่ชำระ</p></div>`;
+        <p class="note">ช่วงโครงการประนอมหนี้: ค่างวดตัดเงินต้นทั้งจำนวน (ตามอัตราดอกเบี้ยพิเศษ) ส่วนดอกเบี้ยอัตราปกติถูกพักไว้ ${state.restructure.waive !== false ? '— เมื่อผ่อนครบทุกงวดไม่ขาด ดอกเบี้ยที่พักไว้จะไม่นำมาคิด ระบบจึงตัดเป็น 0 ในเดือนแรกหลังจบโครงการ (ปิดได้ที่แท็บประนอมหนี้)' : '— ตั้งค่าไว้ว่าไม่ยกดอกเบี้ยพัก จึงคงยอดไว้'} · ตัวเลขเป็นการประมาณรายเดือน ยอดจริงขึ้นกับจำนวนวันและวันที่ชำระ</p></div>`;
     }
     box.innerHTML = html;
   }
@@ -2424,7 +2459,7 @@ function readLog_(n) {
 
     const verdict = net36 == null ? ['bad', 'ค่างวดไม่พอจ่ายดอกเบี้ย'] : net36 > 0 ? ['good', `คุ้ม · ประหยัดสุทธิ ${baht(net36, 0)} ใน 3 ปี`] : ['bad', `ยังไม่คุ้มใน 3 ปี (ขาด ${baht(-net36, 0)})`];
     let html = '';
-    if (inProgram) html += `<div class="notice bad"><svg class="i i-sm"><use href="#i-alert"/></svg><div><b>${ACC_TH[k]} ยังอยู่ในโครงการ “${esc(state.restructure[k].name || 'ประนอมหนี้')}” ถึง ${idxLong(lastEnd - 1)}</b> — หาก${refi ? 'รีไฟแนนซ์/ปิดบัญชี' : 'ขอเปลี่ยนเงื่อนไข'}ก่อนจบโครงการ อาจเสียสิทธิ์ยกดอกเบี้ยที่พักไว้ (ประมาณ ${baht(I, 0)}) และธนาคารอาจยังไม่รับพิจารณา ควรสอบถาม ธอส. ก่อน หรือเลือกเดือนหลังจบโครงการ</div></div>`;
+    if (inProgram) html += `<div class="notice bad"><svg class="i i-sm"><use href="#i-alert"/></svg><div><b>${ACC_TH[k]} ยังอยู่ในโครงการ “${esc(state.restructure[k].name || 'ประนอมหนี้')}” ถึง ${idxLong(lastEnd - 1)}</b> — หาก${refi ? 'รีไฟแนนซ์/ปิดบัญชี' : 'ขอเปลี่ยนเงื่อนไข'}ก่อนจบโครงการ ถือว่าไม่ได้ผ่อนครบตามเงื่อนไข จะเสียสิทธิ์ยกดอกเบี้ยที่พักไว้ (ประมาณ ${baht(I, 0)}) ซึ่งต้องจ่ายรวมในยอดปิดบัญชี และธนาคารอาจยังไม่รับพิจารณา ควรสอบถาม ธอส. ก่อน หรือเลือกเดือนหลังจบโครงการ</div></div>`;
     html += `<div class="card calc-sum">
       <div class="card-title"><svg class="i"><use href="#i-swap"/></svg>${refi ? 'รีไฟแนนซ์' : 'รีเทนชั่น'} ${ACC_TH[k]} · ${idxLong(idx)}<span class="spacer"></span><span class="chip ${verdict[0]}">${verdict[1]}</span></div>
       <div class="eyebrow" style="text-transform:none;letter-spacing:0">${refi ? 'ยอดกู้ใหม่เพื่อปิดหนี้ ธอส.' : 'ยอดหนี้ที่ปรับอัตราดอกเบี้ยใหม่'}</div>
@@ -2891,7 +2926,32 @@ function readLog_(n) {
   }
 
   /* ================= App update (version) ================= */
-  let swReg = null, pendingVersion = null;
+  let swReg = null, pendingVersion = null, reloading = false;
+  const FORCE_KEY = 'ghb.forceUpdate';
+  const ssGet = () => { try { return JSON.parse(sessionStorage.getItem(FORCE_KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const ssSet = (v) => { try { sessionStorage.setItem(FORCE_KEY, JSON.stringify(v)); } catch (e) {} };
+  // บังคับรีเฟรชเมื่อมีเวอร์ชันใหม่: บันทึกข้อมูลก่อน → ล้างแคช → โหลดหน้าใหม่ (กันวนซ้ำไม่เกิน 3 ครั้งต่อเวอร์ชัน)
+  async function forceUpdate(v) {
+    if (reloading) return true;
+    const g = ssGet();
+    const tries = g.v === v.version ? (g.n || 0) : 0;
+    if (tries >= 3) return false; // โหลดแล้วยังได้เวอร์ชันเก่า → แสดงแบนเนอร์ให้กดเองแทน
+    // รอให้กรอกข้อมูลช่องที่กำลังพิมพ์เสร็จก่อน (สูงสุด ~20 วินาที)
+    for (let i = 0; i < 10 && isEditing(); i++) await new Promise((r) => setTimeout(r, 2000));
+    if (reloading) return true;
+    reloading = true;
+    ssSet({ v: v.version, n: tries + 1 });
+    toast({ type: 'info', title: `กำลังอัปเดตเป็นเวอร์ชัน ${v.version}…`, lines: ['ข้อมูลของคุณถูกบันทึกแล้ว แอปจะรีเฟรชอัตโนมัติ'], timeout: 4000 });
+    beacon();
+    try { if (swReg) { await swReg.update(); if (swReg.waiting) swReg.waiting.postMessage('SKIP_WAITING'); } } catch (e) {}
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter((k) => k.startsWith('ghb-planner-')).map((k) => caches.delete(k))); } } catch (e) {}
+    try { await Promise.all(['./', 'index.html', 'sw.js'].map((u) => fetch(u, { cache: 'reload' }))); } catch (e) {}
+    await new Promise((r) => setTimeout(r, 900));
+    const u = new URL(location.href);
+    u.searchParams.set('v', v.version); // URL ใหม่ = ไม่ใช้หน้าเก่าที่ค้างในแคชของเบราว์เซอร์
+    location.replace(u.toString());
+    return true;
+  }
   const verCmp = (a, b) => { const pa = a.split('.').map(Number), pb = b.split('.').map(Number); for (let i = 0; i < 3; i++) { if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0); } return 0; };
   async function checkAppUpdate(manual = false) {
     if (location.protocol === 'file:') return false;
@@ -2903,6 +2963,7 @@ function readLog_(n) {
         pendingVersion = v;
         $('#updateBannerText').innerHTML = `<b>มีเวอร์ชันใหม่ ${esc(v.version)}</b> — ${esc((v.notes || []).slice(0, 2).join(' · ') || 'ปรับปรุงประสิทธิภาพ')}`;
         $('#updateBanner').classList.remove('hidden');
+        forceUpdate(v);
         return true;
       }
     } catch (e) {}
@@ -2910,6 +2971,7 @@ function readLog_(n) {
     return false;
   }
   function applyUpdate() {
+    if (pendingVersion) { ssSet({}); reloading = false; forceUpdate(pendingVersion); return; }
     beacon();
     if (swReg && swReg.waiting) swReg.waiting.postMessage('SKIP_WAITING');
     setTimeout(() => location.reload(), 300);
@@ -3083,7 +3145,7 @@ function readLog_(n) {
     const restrPay = (cp.house ? cp.house.pay : 0) + (cp.dorm ? cp.dorm.pay : 0);
     const pm = on ? C.restrMonths : C.normalMonths, pr = on ? C.restrReason : C.normalReason;
     const tiles = [
-      ['ดอกเบี้ยค้างรวม', baht(C.totalRemI, 0), 'หลังหักจ่ายรอบนี้'],
+      [C.totalSuspI > 0.005 ? 'ดอกเบี้ยพักรวม' : 'ดอกเบี้ยค้างรวม', baht(C.totalRemI, 0), C.totalSuspI > 0.005 ? 'ยกให้ถ้าผ่อนครบทุกงวด' : 'หลังหักจ่ายรอบนี้'],
       on && restrPay > 0 ? ['ค่างวดประนอมเดือนนี้', baht(restrPay, 0), `บ้าน ${fmt(cp.house ? cp.house.pay : 0, 0)} · หอ ${fmt(cp.dorm ? cp.dorm.pay : 0, 0)}`]
         : ['ยอดผ่อนรอบนี้', baht(C.totalPay, 0), `ต้น ${fmt(state.current.house.payPrincipal + state.current.dorm.payPrincipal, 0)} · ดอก ${fmt(state.current.house.payInterest + state.current.dorm.payInterest, 0)}`],
       [on ? 'คาดหมดหนี้ (ประนอม)' : 'คาดหมดหนี้', pm == null ? whyNot(pr) : (pm === 0 ? 'ปลอดหนี้แล้ว' : idxLong(now + pm)), pm == null ? '-' : 'อีก ' + duration(pm)]
@@ -3476,6 +3538,14 @@ function readLog_(n) {
   // เชื่อม Google Sheet จากลิงก์ ?sheet=
   const params = new URLSearchParams(location.search);
   const linked = params.get('sheet');
+  // หลังบังคับรีเฟรช: เอา ?v= ออกจาก URL และล้างตัวกันวนเมื่อได้เวอร์ชันใหม่แล้ว
+  if (params.has('v')) {
+    const g = ssGet();
+    if (!g.v || verCmp(APP_VERSION, g.v) >= 0) ssSet({});
+    params.delete('v');
+    const qs = params.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
   if (linked) {
     history.replaceState(null, '', location.pathname + location.hash);
     if (validUrl(linked)) connectUrl(linked, { silent: true });
@@ -3495,11 +3565,11 @@ function readLog_(n) {
         w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) checkAppUpdate(); });
       });
     }).catch(() => {});
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (pendingVersion && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (pendingVersion && !reloading) forceUpdate(pendingVersion); });
   }
   setTimeout(() => checkAppUpdate(), 3000);
-  setInterval(() => { if (document.visibilityState === 'visible') checkAppUpdate(); }, 30 * 60 * 1000);
+  setInterval(() => { if (document.visibilityState === 'visible') checkAppUpdate(); }, 5 * 60 * 1000);
+  window.addEventListener('focus', () => checkAppUpdate());
 })();
 </script>
 </body>

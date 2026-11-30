@@ -1,5 +1,5 @@
 /* GH Debt Planner — service worker (offline + update) */
-const VERSION = '2.4.0';
+const VERSION = '2.4.1';
 const CACHE = 'ghb-planner-' + VERSION;
 const CORE = [
   './',
@@ -13,7 +13,8 @@ const CORE = [
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {}));
+  self.skipWaiting(); // เวอร์ชันใหม่ทำงานทันที ไม่ต้องรอปิดแอป
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).catch(() => {}));
 });
 
 self.addEventListener('activate', (e) => {
@@ -38,7 +39,8 @@ self.addEventListener('fetch', (e) => {
   // ไฟล์ของแอป: ดึงจากเครือข่ายก่อน (ได้เวอร์ชันล่าสุดเสมอ) แล้วค่อยใช้แคชเมื่อออฟไลน์
   if (url.origin === self.location.origin) {
     e.respondWith(
-      fetch(req)
+      // no-cache: ตรวจกับเซิร์ฟเวอร์ทุกครั้ง (ได้ 304 ถ้าไม่เปลี่ยน) จึงไม่ค้างเวอร์ชันเก่า
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then((res) => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
           return res;
