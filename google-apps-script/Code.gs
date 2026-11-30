@@ -164,7 +164,7 @@ function writeReadable_(s) {
     'หอ: เงินต้นตั้งต้น', 'หอ: ดอกเบี้ยค้าง', 'หอ: อัตรา (%)', 'หอ: จ่ายต้น', 'หอ: จ่ายดอก',
     'รวมจ่ายรอบนี้', 'เงินต้นคงเหลือรวม'
   ]];
-  hist.forEach(function (x) {
+  hist.slice().reverse().forEach(function (x) { // งวดล่าสุดอยู่บนสุด
     var a = x.house || {}, b = x.dorm || {};
     histRows.push([
       text_(x.date || ''),
