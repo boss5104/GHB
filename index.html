@@ -21,7 +21,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <style>
@@ -38,6 +38,7 @@
   --glow-1:#ecdfc6; --glow-2:#e3e9f2;
   --radius:22px; --radius-sm:14px;
   --font:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-num:'Inter','IBM Plex Sans Thai',system-ui,sans-serif;
   --font-display:'Noto Serif Thai','IBM Plex Sans Thai',Georgia,serif;
   color-scheme:light;
 }
@@ -79,7 +80,7 @@ body{
 }
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum'}
 .i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .i-sm{width:16px;height:16px}
 .hidden{display:none!important}
@@ -205,14 +206,14 @@ main{padding:24px 0 48px}
 .ring .bg{stroke:rgba(255,255,255,.1)}
 .ring .fg{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(236,212,163,.5))}
 .ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring-txt b{font-family:var(--font-display);font-size:23px;color:#fff;line-height:1.1;font-weight:600}
+.ring-txt b{font-family:var(--font-num);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum','cv11';font-size:23px;color:#fff;line-height:1.1;font-weight:600}
 .ring-txt span{font-size:11px;color:rgba(243,239,230,.62)}
 .milestone{margin-top:16px}
 .ms-row{display:flex;justify-content:space-between;gap:6px 12px;font-size:13px;color:rgba(243,239,230,.86);flex-wrap:wrap}
 .ms-l{display:inline-flex;align-items:center;gap:7px}
 .ms-l .i{color:var(--hero-accent)}
 .milestone .progress{margin:9px 0 8px}
-.hero-amount{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.15;margin:8px 0 4px;color:#fff;letter-spacing:-.3px}
+.hero-amount{font-family:var(--font-num);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum','cv11';font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.15;margin:8px 0 4px;color:#fff;letter-spacing:-.3px}
 .hero-amount .cur{color:var(--hero-accent);font-size:.62em;margin-right:6px;vertical-align:.18em}
 .hero-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#eadfca;padding:5px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap}
 .progress{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:18px 0 8px}
@@ -244,7 +245,7 @@ main{padding:24px 0 48px}
 .acc-ico.dorm{background:var(--dorm-soft);color:var(--dorm)}
 .acc-name{font-weight:600;font-size:15.5px}
 .acc-sub{font-size:12.5px;color:var(--muted)}
-.acc-amount{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-.2px;margin:2px 0 14px}
+.acc-amount{font-family:var(--font-num);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum','cv11';font-size:28px;font-weight:600;letter-spacing:-.2px;margin:2px 0 14px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px}
 .kv span:first-child{color:var(--muted)}
 .kv span:last-child{font-weight:500;text-align:right}
@@ -302,7 +303,7 @@ input[type=date].input{line-height:46px}
 .acc-card.dorm{border-top-color:var(--dorm)}
 
 .summary-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.summary-bar .total{font-family:var(--font-display);font-size:26px;font-weight:600}
+.summary-bar .total{font-family:var(--font-num);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum','cv11';font-size:26px;font-weight:600}
 @media (max-width:767px){
   .save-dock{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20}
 }
@@ -643,7 +644,7 @@ details.box[open] summary{margin-bottom:14px}
 .chip-btn:hover{border-color:var(--gold-2);color:var(--text)}
 .chip-btn.on{background:var(--gold-soft);border-color:var(--gold-2);color:var(--text)}
 .calc-sum{border-top:3px solid var(--gold)}
-.calc-big{font-family:var(--font-display);font-size:clamp(30px,5vw,40px);font-weight:600;letter-spacing:-.2px;line-height:1.2;margin:2px 0 4px}
+.calc-big{font-family:var(--font-num);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'tnum','lnum','cv11';font-size:clamp(30px,5vw,40px);font-weight:600;letter-spacing:-.2px;line-height:1.2;margin:2px 0 4px}
 .calc-big .cur{color:var(--gold);font-size:.62em;margin-right:6px;vertical-align:.18em}
 .chip.bad{background:var(--bad-soft);color:var(--bad)}
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
@@ -1516,8 +1517,12 @@ function readLog_(n) {
   'use strict';
 
   /* ================= App version & changelog ================= */
-  const APP_VERSION = '2.4.1';
+  const APP_VERSION = '2.4.2';
   const CHANGELOG = [
+    { version: '2.4.2', date: '2026-11-30', notes: [
+      'ปรับตัวเลขให้อ่านง่าย ทันสมัย ตัวเลขสูงเท่ากันทุกหลัก',
+      'แก้การคำนวณยอดคงเหลือหลังจบโครงการประนอม: ผ่อนต่อด้วยค่างวดสุดท้ายและตัดดอกเบี้ยตามจริง'
+    ] },
     { version: '2.4.1', date: '2026-11-30', notes: [
       'มีเวอร์ชันใหม่ แอปจะบันทึกข้อมูลแล้วรีเฟรชเป็นเวอร์ชันล่าสุดให้อัตโนมัติ ไม่ต้องกดอัปเดตเอง',
       'ตรวจหาเวอร์ชันใหม่ทุกครั้งที่เปิด/สลับกลับมาที่แอป และทุก 5 นาที',
@@ -2241,8 +2246,9 @@ function readLog_(n) {
       const accr = P * n(a.rate) / 1200;
       let toP = 0, toI = 0;
       if (per) { toI = Math.min(per.pay, P * n(plan.rate) / 1200); toP = per.pay - toI; }
+      else if (lastEnd != null && idx >= lastEnd && lastPay > 0) { toI = Math.min(lastPay, accr); toP = lastPay - toI; } // หลังจบโครงการ: ผ่อนต่อด้วยค่างวดช่วงสุดท้าย จ่ายดอกเบี้ยของเดือนครบ
       else if (a.payPrincipal > 0 || a.payInterest > 0) { toP = a.payPrincipal; toI = a.payInterest; }
-      else if (lastPay > 0 && (lastEnd == null || idx >= lastEnd)) { toI = Math.min(lastPay, accr); toP = lastPay - toI; }
+      else if (lastPay > 0 && lastEnd == null) { toI = Math.min(lastPay, accr); toP = lastPay - toI; }
       else noPay++;
       toP += extra;
       if (toP > P) { toI += toP - P; toP = P; } // เงินต้นหมดแล้ว ส่วนเกินไปตัดดอกเบี้ยค้าง

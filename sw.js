@@ -1,5 +1,5 @@
 /* GH Debt Planner — service worker (offline + update) */
-const VERSION = '2.4.1';
+const VERSION = '2.4.2';
 const CACHE = 'ghb-planner-' + VERSION;
 const CORE = [
   './',
