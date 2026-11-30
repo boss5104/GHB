@@ -140,7 +140,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
   .brand img{width:34px;height:34px}
   .brand-title{font-size:16px}
   .tabbar{
-    display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
     background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);
     border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));
   }
@@ -629,6 +629,39 @@ details.box[open] summary{margin-bottom:14px}
 .wn-ver .wn-list li{font-size:13px;padding:8px 0}
 .chip.new{background:var(--good-soft);color:var(--good)}
 
+/* ========== v2.4: calculators ========== */
+.calc-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-overflow-scrolling:touch}
+.calc-nav::-webkit-scrollbar{display:none}
+.calc-nav button{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font-size:14px;font-weight:500;transition:all .2s;white-space:nowrap;box-shadow:var(--shadow)}
+.calc-nav button:hover{border-color:var(--line-strong);color:var(--text)}
+.calc-nav button[aria-selected="true"]{background:var(--gold-soft);border-color:var(--gold-2);color:var(--text)}
+.calc-nav button[aria-selected="true"] .i{color:var(--gold)}
+.th-my{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.th-my .select,.th-date .select{padding-right:28px;background-position:right 10px center}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip-btn{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--text-2);transition:all .2s}
+.chip-btn:hover{border-color:var(--gold-2);color:var(--text)}
+.chip-btn.on{background:var(--gold-soft);border-color:var(--gold-2);color:var(--text)}
+.calc-sum{border-top:3px solid var(--gold)}
+.calc-big{font-family:var(--font-display);font-size:clamp(30px,5vw,40px);font-weight:600;letter-spacing:-.2px;line-height:1.2;margin:2px 0 4px}
+.calc-big .cur{color:var(--gold);font-size:.62em;margin-right:6px;vertical-align:.18em}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.seg.wide{display:flex;width:100%}
+.seg.wide button{flex:1;height:38px;font-size:13.5px;padding:0 10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-2);cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.notice.info{background:var(--gold-soft)}
+.notice.info .i{color:var(--gold)}
+.notice.bad{background:var(--bad-soft)}
+.notice.bad .i{color:var(--bad)}
+.notice+.notice{margin-top:8px}
+.formula{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.6}
+.formula b{color:var(--text-2);font-weight:600}
+td .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:600;background:var(--good-soft);color:var(--good);vertical-align:1px}
+.calc-panel{display:none}
+.calc-panel.active{display:block}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -681,6 +714,9 @@ details.box[open] summary{margin-bottom:14px}
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
     <symbol id="i-dock" viewBox="0 0 24 24"><rect x="2" y="15" width="20" height="6" rx="2"/><rect x="5" y="17" width="2.5" height="2.5" rx=".6"/><rect x="10.75" y="17" width="2.5" height="2.5" rx=".6"/><rect x="16.5" y="17" width="2.5" height="2.5" rx=".6"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8v4H8z"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/><path d="m12 7 1.5 3 3.3.5-2.4 2.3.6 3.2L12 14.5 9 16l.6-3.2-2.4-2.3 3.3-.5Z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></symbol>
     <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2b5"/><stop offset=".55" stop-color="#dcb878"/><stop offset="1" stop-color="#ad8243"/></linearGradient>
   </defs>
 </svg>
@@ -726,6 +762,7 @@ details.box[open] summary{margin-bottom:14px}
       <button class="tab" role="tab" data-tab="record"><svg class="i i-sm"><use href="#i-pen"/></svg>บันทึกงวด</button>
       <button class="tab" role="tab" data-tab="restructure"><svg class="i i-sm"><use href="#i-layers"/></svg>ประนอมหนี้</button>
       <button class="tab" role="tab" data-tab="report"><svg class="i i-sm"><use href="#i-file"/></svg>รายงาน</button>
+      <button class="tab" role="tab" data-tab="calc"><svg class="i i-sm"><use href="#i-calc"/></svg>คำนวณ</button>
     </nav>
   </div>
 </header>
@@ -928,12 +965,101 @@ details.box[open] summary{margin-bottom:14px}
           </div>
         </div>
         <div class="report-sec">
-          <h4><b>2</b>ประวัติการผ่อนชำระ เงินต้นและดอกเบี้ยค้างคงเหลือแยกบัญชี<span class="spacer" style="flex:1"></span><span class="legend" style="font-weight:500"><span><i style="background:var(--house)"></i>บ้าน 4901</span><span><i style="background:var(--dorm)"></i>หอ 6367</span></span></h4>
+          <h4><b>2</b>ประวัติการผ่อนชำระ เงินต้นและดอกเบี้ยค้างคงเหลือแยกบัญชี <span class="chip gold" style="font-weight:500">ล่าสุดอยู่บนสุด</span><span class="spacer" style="flex:1"></span><span class="legend" style="font-weight:500"><span><i style="background:var(--house)"></i>บ้าน 4901</span><span><i style="background:var(--dorm)"></i>หอ 6367</span></span></h4>
           <div class="table-wrap scroll-y">
             <table>
               <thead><tr><th>รอบเดือน</th><th class="r">จ่ายต้น</th><th class="r">จ่ายดอก</th><th class="r">เงินต้นคงเหลือ</th><th class="r">ดอกเบี้ยค้าง</th><th class="r">รวมจ่าย</th><th class="r">คงเหลือรวม (ต้น / ดอก)</th><th class="r report-only-hide no-print">จัดการ</th></tr></thead>
               <tbody id="reportHistory"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Calculators ===== -->
+    <section class="panel" id="tab-calc" role="tabpanel">
+      <div class="section-head">
+        <div><h2>เครื่องคำนวณ</h2><p>คาดการณ์ยอดหนี้ล่วงหน้า · เทียบรีเทนชั่น / รีไฟแนนซ์ · คำนวณบำนาญข้าราชการตำรวจ</p></div>
+      </div>
+      <div class="stack">
+        <div class="calc-nav" role="tablist" aria-label="เลือกเครื่องคำนวณ">
+          <button role="tab" data-action="calcTool" data-calc="project"><svg class="i i-sm"><use href="#i-calendar"/></svg>ยอดคงเหลือ ณ เดือน/ปี</button>
+          <button role="tab" data-action="calcTool" data-calc="refi"><svg class="i i-sm"><use href="#i-swap"/></svg>รีเทนชั่น / รีไฟแนนซ์</button>
+          <button role="tab" data-action="calcTool" data-calc="pension"><svg class="i i-sm"><use href="#i-shield"/></svg>บำนาญข้าราชการตำรวจ</button>
+        </div>
+
+        <!-- ยอดคงเหลือ ณ เดือน/ปี -->
+        <div class="calc-panel" data-calc-panel="project">
+          <div class="stack">
+            <div class="card">
+              <div class="card-title"><svg class="i"><use href="#i-calendar"/></svg>เลือกเดือนและปีที่ต้องการดูยอด</div>
+              <div class="form-grid">
+                <div class="field full">
+                  <span>เดือน / ปี พ.ศ.</span>
+                  <div class="th-my"><select class="select" id="pjM" aria-label="เดือน"></select><select class="select num" id="pjY" aria-label="ปี พ.ศ."></select></div>
+                  <div class="chips-row" id="pjChips"></div>
+                </div>
+                <label class="field pay-pos"><span>โปะเพิ่มต่อเดือน · บัญชีบ้าน</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pj.extraHouse" data-blank0 placeholder="0"><span class="unit">บาท</span></div></label>
+                <label class="field pay-pos"><span>โปะเพิ่มต่อเดือน · บัญชีหอ</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pj.extraDorm" data-blank0 placeholder="0"><span class="unit">บาท</span></div></label>
+              </div>
+              <p class="note" id="pjBasis"></p>
+            </div>
+            <div id="pjResult" class="stack"></div>
+          </div>
+        </div>
+
+        <!-- รีเทนชั่น / รีไฟแนนซ์ -->
+        <div class="calc-panel" data-calc-panel="refi">
+          <div class="stack">
+            <div class="card">
+              <div class="seg wide" role="group" aria-label="ประเภท" style="margin-bottom:16px">
+                <button data-action="rfMode" data-mode="retention">รีเทนชั่น (ธนาคารเดิม)</button>
+                <button data-action="rfMode" data-mode="refinance">รีไฟแนนซ์ (ย้ายธนาคาร)</button>
+              </div>
+              <div class="form-grid">
+                <label class="field"><span>บัญชี</span><select class="select" data-cbind="rf.acc" data-type="text"><option value="house">บัญชีบ้าน (4901)</option><option value="dorm">บัญชีหอ (6367)</option></select></label>
+                <div class="field"><span>เดือนที่จะทำ</span><div class="th-my"><select class="select" id="rfM" aria-label="เดือน"></select><select class="select num" id="rfY" aria-label="ปี พ.ศ."></select></div></div>
+                <label class="field"><span>ดอกเบี้ยใหม่ ปีที่ 1–3</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.r1"><span class="unit">% ต่อปี</span></div></label>
+                <label class="field"><span>ดอกเบี้ยหลังปีที่ 3</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.r2"><span class="unit">% ต่อปี</span></div></label>
+                <label class="field"><span>ระยะเวลาผ่อนที่เหลือ</span><div class="input-wrap"><input type="number" inputmode="numeric" class="input num" data-cbind="rf.years"><span class="unit">ปี</span></div></label>
+                <label class="field"><span>ค่างวดที่จะผ่อน (เว้นว่าง = คำนวณให้)</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="rf.pay" data-blank0 placeholder="อัตโนมัติ"><span class="unit">บาท</span></div></label>
+                <div class="sub-label"><svg class="i i-sm c-gold"><use href="#i-file"/></svg>ค่าใช้จ่าย <span class="muted" style="font-weight:400">(ตัวเลขตั้งต้นเป็นค่าประมาณ — ปรับตามใบเสนอของธนาคาร)</span></div>
+                <label class="field" data-rf="retention"><span>ค่าธรรมเนียมรีเทนชั่น</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.fee"><span class="unit">% ยอดหนี้</span></div></label>
+                <label class="field" data-rf="refinance"><span>ค่าปรับไถ่ถอนก่อนกำหนด</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.penalty"><span class="unit">% เงินต้น</span></div></label>
+                <label class="field" data-rf="refinance"><span>ค่าจดทะเบียนจำนอง</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.mortgage"><span class="unit">% วงเงิน</span></div></label>
+                <label class="field" data-rf="refinance"><span>ค่าอากรแสตมป์สัญญากู้</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.01" class="input num" data-cbind="rf.stamp"><span class="unit">% วงเงิน</span></div></label>
+                <label class="field" data-rf="refinance"><span>ค่าประเมิน + อื่น ๆ</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="rf.other"><span class="unit">บาท</span></div></label>
+                <label class="check full"><input type="checkbox" data-cbind="rf.incInt"><span>นำดอกเบี้ยค้าง / ดอกเบี้ยที่พักไว้ มารวมในยอดหนี้ที่ต้องปิดหรือกู้ใหม่ <span class="muted">(เอาออกหากธนาคารยกดอกเบี้ยพักให้แล้ว)</span></span></label>
+              </div>
+            </div>
+            <div id="rfResult" class="stack"></div>
+          </div>
+        </div>
+
+        <!-- บำนาญข้าราชการตำรวจ -->
+        <div class="calc-panel" data-calc-panel="pension">
+          <div class="stack">
+            <div class="card">
+              <div class="card-title"><svg class="i"><use href="#i-shield"/></svg>ข้อมูลข้าราชการตำรวจ<span class="spacer"></span><span class="chip">เก็บในเครื่องนี้เท่านั้น</span></div>
+              <div class="seg wide" role="group" aria-label="ประเภทสมาชิก" style="margin-bottom:16px">
+                <button data-action="peGpf" data-v="1">สมาชิก กบข.</button>
+                <button data-action="peGpf" data-v="0">ไม่เป็นสมาชิก กบข.</button>
+              </div>
+              <div class="form-grid">
+                <div class="field"><span>วันเกิด</span><div class="th-date"><select class="select num" id="peBD" aria-label="วันเกิด: วัน"></select><select class="select" id="peBM" aria-label="วันเกิด: เดือน"></select><select class="select num" id="peBY" aria-label="วันเกิด: ปี พ.ศ."></select></div></div>
+                <div class="field"><span>วันเริ่มรับราชการ</span><div class="th-date"><select class="select num" id="peSD" aria-label="วันเริ่มรับราชการ: วัน"></select><select class="select" id="peSM" aria-label="วันเริ่มรับราชการ: เดือน"></select><select class="select num" id="peSY" aria-label="วันเริ่มรับราชการ: ปี พ.ศ."></select></div></div>
+                <label class="field"><span>เงินเดือนปัจจุบัน</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pe.salary" data-blank0 placeholder="0"><span class="unit">บาท</span></div></label>
+                <label class="field"><span>เงินเดือนขึ้นเฉลี่ยต่อปี</span><div class="input-wrap"><input type="number" inputmode="decimal" step="0.1" class="input num" data-cbind="pe.raise"><span class="unit">%</span></div></label>
+                <label class="field"><span>เพดานเงินเดือนของระดับ (ถ้ามี)</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pe.cap" data-blank0 placeholder="ไม่จำกัด"><span class="unit">บาท</span></div></label>
+                <label class="field"><span>เวลาราชการทวีคูณ</span><div class="input-wrap"><input type="number" inputmode="numeric" class="input num" data-cbind="pe.double" data-blank0 placeholder="0"><span class="unit">เดือน</span></div></label>
+                <label class="field"><span>ออกจากราชการ</span><select class="select" data-cbind="pe.early"><option value="0">เกษียณอายุ 60 ปี</option><option value="1">ก่อนเกษียณ 1 ปี</option><option value="2">ก่อนเกษียณ 2 ปี</option><option value="3">ก่อนเกษียณ 3 ปี</option><option value="5">ก่อนเกษียณ 5 ปี</option><option value="10">ก่อนเกษียณ 10 ปี</option></select></label>
+                <label class="field" data-pe="gpf"><span>เงิน กบข. ที่คาดว่าจะได้รับ (ถ้าทราบ)</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pe.gpfFund" data-blank0 placeholder="0"><span class="unit">บาท</span></div></label>
+                <div class="sub-label"><svg class="i i-sm c-gold"><use href="#i-pen"/></svg>ระบุเองแทนค่าประมาณ <span class="muted" style="font-weight:400">(ถ้าทราบตัวเลขจริง)</span></div>
+                <label class="field"><span>เงินเดือนเดือนสุดท้าย</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pe.lastOverride" data-blank0 placeholder="อัตโนมัติ"><span class="unit">บาท</span></div></label>
+                <label class="field" data-pe="gpf"><span>เงินเดือนเฉลี่ย 60 เดือนสุดท้าย</span><div class="input-wrap"><input type="number" inputmode="decimal" class="input num" data-cbind="pe.avgOverride" data-blank0 placeholder="อัตโนมัติ"><span class="unit">บาท</span></div></label>
+              </div>
+            </div>
+            <div id="peResult" class="stack"></div>
           </div>
         </div>
       </div>
@@ -948,6 +1074,7 @@ details.box[open] summary{margin-bottom:14px}
   <button class="tab" role="tab" data-tab="record"><svg class="i"><use href="#i-pen"/></svg>บันทึก</button>
   <button class="tab" role="tab" data-tab="restructure"><svg class="i"><use href="#i-layers"/></svg>ประนอมหนี้</button>
   <button class="tab" role="tab" data-tab="report"><svg class="i"><use href="#i-file"/></svg>รายงาน</button>
+  <button class="tab" role="tab" data-tab="calc"><svg class="i"><use href="#i-calc"/></svg>คำนวณ</button>
 </nav>
 
 <!-- ========== More menu ========== -->
@@ -956,6 +1083,10 @@ details.box[open] summary{margin-bottom:14px}
   <hr>
   <button data-action="settings" role="menuitem"><svg class="i"><use href="#i-sheet"/></svg>ตั้งค่า Google Sheet</button>
   <button data-action="install" role="menuitem"><svg class="i"><use href="#i-addhome"/></svg>เพิ่มลงหน้าจอโฮม / Dock</button>
+  <hr>
+  <button data-action="openCalc" data-calc="project" role="menuitem"><svg class="i"><use href="#i-calendar"/></svg>คำนวณยอดคงเหลือ ณ เดือน/ปี</button>
+  <button data-action="openCalc" data-calc="refi" role="menuitem"><svg class="i"><use href="#i-swap"/></svg>รีเทนชั่น / รีไฟแนนซ์</button>
+  <button data-action="openCalc" data-calc="pension" role="menuitem"><svg class="i"><use href="#i-shield"/></svg>คำนวณบำนาญข้าราชการตำรวจ</button>
   <hr>
   <button data-action="exportImage" role="menuitem"><svg class="i"><use href="#i-image"/></svg>ส่งออกภาพสรุป (รูปภาพ)</button>
   <button data-action="pdf" role="menuitem"><svg class="i"><use href="#i-download"/></svg>บันทึกรายงาน PDF</button>
@@ -1018,7 +1149,7 @@ details.box[open] summary{margin-bottom:14px}
   <div class="modal cmdk" role="dialog" aria-modal="true" aria-label="ค้นหาคำสั่ง">
     <div class="cmdk-input"><svg class="i"><use href="#i-search"/></svg><input id="palInput" type="text" placeholder="พิมพ์เพื่อค้นหา เช่น รายงาน, ธีม, PDF…" autocomplete="off" aria-label="ค้นหาคำสั่ง"><button class="icon-btn" data-action="closeModal" aria-label="ปิด" style="width:32px;height:32px"><svg class="i i-sm"><use href="#i-x"/></svg></button></div>
     <div class="cmdk-list" id="palList" role="listbox"></div>
-    <div class="cmdk-foot"><span><span class="kbd-mini">↑↓</span> เลือก</span><span><span class="kbd-mini">↵</span> ทำงาน</span><span><span class="kbd-mini">1–4</span> สลับแท็บ</span><span><span class="kbd-mini">R</span> รีเฟรช</span><span><span class="kbd-mini">T</span> ธีม</span><span><span class="kbd-mini mod-s">⌘S</span> บันทึกงวด</span></div>
+    <div class="cmdk-foot"><span><span class="kbd-mini">↑↓</span> เลือก</span><span><span class="kbd-mini">↵</span> ทำงาน</span><span><span class="kbd-mini">1–5</span> สลับแท็บ</span><span><span class="kbd-mini">R</span> รีเฟรช</span><span><span class="kbd-mini">T</span> ธีม</span><span><span class="kbd-mini mod-s">⌘S</span> บันทึกงวด</span></div>
   </div>
 </div>
 
@@ -1319,7 +1450,7 @@ function writeReadable_(s) {
     'หอ: เงินต้นตั้งต้น', 'หอ: ดอกเบี้ยค้าง', 'หอ: อัตรา (%)', 'หอ: จ่ายต้น', 'หอ: จ่ายดอก',
     'รวมจ่ายรอบนี้', 'เงินต้นคงเหลือรวม'
   ]];
-  hist.forEach(function (x) {
+  hist.slice().reverse().forEach(function (x) { // งวดล่าสุดอยู่บนสุด
     var a = x.house || {}, b = x.dorm || {};
     histRows.push([
       text_(x.date || ''),
@@ -1380,8 +1511,15 @@ function readLog_(n) {
   'use strict';
 
   /* ================= App version & changelog ================= */
-  const APP_VERSION = '2.3.0';
+  const APP_VERSION = '2.4.0';
   const CHANGELOG = [
+    { version: '2.4.0', date: '2026-11-30', notes: [
+      'แท็บใหม่ “คำนวณ”: เลือกเดือนและปี พ.ศ. แล้วดูว่ายอดเงินต้น ดอกเบี้ยค้าง และยอดปิดบัญชีจะเหลือเท่าไหร่ แยกบ้าน / หอ พร้อมตารางคาดการณ์รายเดือน และลองโปะเพิ่มได้',
+      'เครื่องคำนวณรีเทนชั่น / รีไฟแนนซ์: ยอดจะเหลือเท่าไหร่หลัง 1 ปีและ 3 ปี ค่างวดใหม่ ค่าใช้จ่าย จุดคุ้มทุน และขั้นตอนที่ต้องทำ พร้อมเตือนเมื่อยังอยู่ในโครงการประนอมหนี้',
+      'เครื่องคำนวณบำนาญข้าราชการตำรวจ: สมาชิก กบข. / ไม่เป็นสมาชิก, วันเกษียณ, เวลาราชการรวมทวีคูณ, บำนาญเทียบบำเหน็จ, บำเหน็จดำรงชีพ และยอดหนี้ ธอส. ตอนเกษียณ',
+      'รายงาน: ประวัติการผ่อนชำระ เงินต้นและดอกเบี้ยค้างคงเหลือแยกบัญชี เรียงงวดล่าสุดไว้บนสุด (รวมถึงชีต “ประวัติการชำระ” ใน Google Sheet)',
+      'เปิดเครื่องคำนวณได้จากเมนู ⋯ ค้นหาคำสั่ง ⌘K และคีย์ลัด 5'
+    ]},
     { version: '2.3.0', date: '2026-11-25', notes: [
       'บันทึกงวด: แสดงยอดที่ต้องจ่ายของเดือนนั้นในวงเล็บข้างชื่อบัญชีบ้านและบัญชีหอ',
       'เลือกงวดเดือนแบบภาษาไทย: วัน / ชื่อเดือนภาษาไทย / ปี พ.ศ.',
@@ -1446,7 +1584,7 @@ function readLog_(n) {
     del(k) { try { localStorage.removeItem(k); } catch (e) {} },
     json(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
-  const K = { seed: 'ghb.seed', state: 'ghb.state.v2', baseline: 'ghb.baseline.v2', url: 'ghb.sheetUrl', rev: 'ghb.rev', pending: 'ghb.pending', lastSync: 'ghb.lastSync', log: 'ghb.log', device: 'ghb.device', theme: 'ghb.theme', seen: 'ghb.seenVersion', tab: 'ghb.tab' };
+  const K = { seed: 'ghb.seed', state: 'ghb.state.v2', baseline: 'ghb.baseline.v2', url: 'ghb.sheetUrl', rev: 'ghb.rev', pending: 'ghb.pending', lastSync: 'ghb.lastSync', log: 'ghb.log', device: 'ghb.device', theme: 'ghb.theme', seen: 'ghb.seenVersion', tab: 'ghb.tab', calc: 'ghb.calc' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const n = (v) => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
   const fmt = (v, d = 2) => (Number(v) || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -1927,6 +2065,7 @@ function readLog_(n) {
 
     renderReport(C);
     renderChart(C);
+    renderCalc();
   }
 
   function renderReport(C) {
@@ -1969,7 +2108,7 @@ function readLog_(n) {
             <button class="icon-btn" data-action="editHistory" data-idx="${i}" aria-label="แก้ไขงวด ${thDate(x.date)}"><svg class="i i-sm"><use href="#i-pen"/></svg></button>
             <button class="icon-btn del" data-action="deleteHistory" data-idx="${i}" aria-label="ลบงวด ${thDate(x.date)}"><svg class="i i-sm"><use href="#i-trash"/></svg></button>
           </div></td></tr>`;
-      }).join('');
+      }).reverse().join(''); // งวดล่าสุดอยู่บนสุด
     }
   }
 
@@ -2029,6 +2168,411 @@ function readLog_(n) {
 
   function renderAll() { renderInputs(); renderComputed(); renderFeed(); }
 
+  /* ================= Calculators ================= */
+  const CALC_DEF = {
+    tool: 'project',
+    pj: { idx: 0, extraHouse: 0, extraDorm: 0 },
+    rf: { mode: 'retention', acc: 'house', idx: 0, r1: 3.5, r2: 5.5, years: 20, pay: 0, fee: 0, penalty: 0, mortgage: 1, stamp: 0.05, other: 3500, incInt: true },
+    pe: { gpf: true, birth: '', start: '', salary: 0, raise: 3, cap: 0, double: 0, early: 0, gpfFund: 0, lastOverride: 0, avgOverride: 0 }
+  };
+  const calcCfg = (() => {
+    const saved = ls.json(K.calc, {}) || {};
+    const o = { tool: ['project', 'refi', 'pension'].includes(saved.tool) ? saved.tool : 'project' };
+    ['pj', 'rf', 'pe'].forEach((k) => { o[k] = { ...CALC_DEF[k], ...(saved[k] && typeof saved[k] === 'object' ? saved[k] : {}) }; });
+    return o;
+  })();
+  const saveCalc = () => ls.set(K.calc, JSON.stringify(calcCfg));
+  const ACC_TH = { house: 'บัญชีบ้าน 4901', dorm: 'บัญชีหอ 6367' };
+  const calcActive = () => $('#tab-calc').classList.contains('active');
+
+  // ช่วงเวลาโครงการประนอมของบัญชี (index เดือน)
+  function planPeriods(k) {
+    if (!state.restructure.enabled) return [];
+    return state.restructure[k].periods.map((p) => {
+      const y = p.startYear > 2400 ? p.startYear - 543 : p.startYear; const s = y * 12 + p.startMonth - 1;
+      return { s, e: s + p.years * 12 + p.months, pay: n(p.payment) };
+    }).filter((p) => p.e > p.s).sort((a, b) => a.s - b.s);
+  }
+
+  // เดินบัญชีรายเดือนจากรอบปัจจุบันถึงเดือน toIdx: แยกเงินต้นและดอกเบี้ยค้าง
+  // - ช่วงประนอม: ค่างวดตัดดอกเบี้ยอัตราพิเศษก่อน ที่เหลือตัดเงินต้น ส่วนดอกเบี้ยอัตราปกติยังเดินและพักไว้เป็นดอกเบี้ยค้าง
+  // - ช่วงปกติ: ใช้ยอดจ่ายตัดต้น/ตัดดอกที่กรอกไว้ หรือหลังจบโครงการผ่อนต่อด้วยค่างวดช่วงสุดท้าย (จ่ายดอกเบี้ยของเดือนครบ)
+  function ledger(k, toIdx, extra = 0) {
+    const C = lastCalc || compute(state);
+    const a = state.current[k], plan = state.restructure[k];
+    const ps = planPeriods(k);
+    const lastEnd = ps.length ? Math.max(...ps.map((p) => p.e)) : null;
+    const lastPay = ps.length ? ps.reduce((x, p) => (p.e > x.e ? p : x)).pay : 0;
+    let P = C.acc[k].remP, I = C.acc[k].remI, cumP = 0, cumI = 0, noPay = 0, paidOffIdx = P <= 0.005 ? C.startIdx : null;
+    const rows = [];
+    for (let idx = C.startIdx + 1; idx <= toIdx && rows.length < 720; idx++) {
+      if (P <= 0.005 && I <= 0.005) break;
+      const per = ps.find((p) => idx >= p.s && idx < p.e);
+      const accr = P * n(a.rate) / 1200;
+      let toP = 0, toI = 0;
+      if (per) { toI = Math.min(per.pay, P * n(plan.rate) / 1200); toP = per.pay - toI; }
+      else if (a.payPrincipal > 0 || a.payInterest > 0) { toP = a.payPrincipal; toI = a.payInterest; }
+      else if (lastPay > 0 && (lastEnd == null || idx >= lastEnd)) { toI = Math.min(lastPay, accr); toP = lastPay - toI; }
+      else noPay++;
+      toP += extra;
+      if (toP > P) { toI += toP - P; toP = P; } // เงินต้นหมดแล้ว ส่วนเกินไปตัดดอกเบี้ยค้าง
+      let nI = I + accr - toI;
+      if (nI < 0) { toI += nI; nI = 0; }
+      P -= toP; I = nI; cumP += toP; cumI += toI;
+      if (P <= 0.005 && paidOffIdx == null) paidOffIdx = idx;
+      rows.push({ idx, toP, toI, pay: toP + toI, P, I, per: !!per });
+    }
+    const last = rows[rows.length - 1];
+    return { rows, P: Math.max(0, P), I: Math.max(0, I), cumP, cumI, pay: last ? last.pay : 0, noPay, paidOffIdx, lastEnd };
+  }
+
+  // เดือน/ปี (ภาษาไทย) — value ของปีเป็น ค.ศ. แสดงเป็น พ.ศ.
+  function myFill(prefix, idx, y0, y1) {
+    const y = Math.floor(idx / 12), mo = ((idx % 12) + 12) % 12;
+    $(`#${prefix}M`).innerHTML = TH_ML.map((name, i) => `<option value="${i}"${i === mo ? ' selected' : ''}>${name}</option>`).join('');
+    $(`#${prefix}Y`).innerHTML = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i).map((yy) => `<option value="${yy}"${yy === y ? ' selected' : ''}>${yy + 543}</option>`).join('');
+  }
+  const myRead = (prefix) => +$(`#${prefix}Y`).value * 12 + +$(`#${prefix}M`).value;
+  function dmyFill(prefix, iso, y0, y1) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '') || [];
+    const y = +m[1] || 0, mo = +m[2] || 0, d = +m[3] || 0;
+    $(`#${prefix}D`).innerHTML = '<option value="">วัน</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}"${i + 1 === d ? ' selected' : ''}>${i + 1}</option>`).join('');
+    $(`#${prefix}M`).innerHTML = '<option value="">เดือน</option>' + TH_ML.map((name, i) => `<option value="${i + 1}"${i + 1 === mo ? ' selected' : ''}>${name}</option>`).join('');
+    $(`#${prefix}Y`).innerHTML = '<option value="">ปี พ.ศ.</option>' + Array.from({ length: y1 - y0 + 1 }, (_, i) => y1 - i).map((yy) => `<option value="${yy}"${yy === y ? ' selected' : ''}>${yy + 543}</option>`).join('');
+  }
+  function dmyRead(prefix) {
+    const d = +$(`#${prefix}D`).value, mo = +$(`#${prefix}M`).value, y = +$(`#${prefix}Y`).value;
+    if (!d || !mo || !y) return '';
+    return `${y}-${pad2(mo)}-${pad2(Math.min(d, daysIn(y, mo)))}`;
+  }
+  const isoAddDays = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d + k)); return t.toISOString().slice(0, 10); };
+  // ระยะเวลาแบบราชการ (ปี/เดือน/วัน) จาก a ถึง b (ไม่รวมวัน b)
+  function ymd(a, b) {
+    const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number);
+    let y = y2 - y1, m = m2 - m1, d = d2 - d1;
+    if (d < 0) { m--; d += 30; }
+    if (m < 0) { y--; m += 12; }
+    return { y, m, d };
+  }
+  const ymdText = (x) => [x.y ? `${x.y} ปี` : '', x.m ? `${x.m} เดือน` : '', x.d ? `${x.d} วัน` : ''].filter(Boolean).join(' ') || '0 วัน';
+
+  function renderCalcInputs() {
+    $$('.calc-nav [data-calc]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.calc === calcCfg.tool)));
+    $$('[data-calc-panel]').forEach((p) => p.classList.toggle('active', p.dataset.calcPanel === calcCfg.tool));
+    $$('[data-cbind]').forEach((el) => {
+      if (document.activeElement === el) return;
+      const v = getPath(calcCfg, el.dataset.cbind);
+      if (el.type === 'checkbox') el.checked = !!v;
+      else el.value = el.hasAttribute('data-blank0') && !n(v) ? '' : v;
+    });
+    const C = lastCalc || compute(state);
+    const hy = state.history.map((h) => +h.date.slice(0, 4));
+    const yNow = Math.floor(C.startIdx / 12);
+    if (!calcCfg.pj.idx) calcCfg.pj.idx = C.startIdx + 12;
+    myFill('pj', calcCfg.pj.idx, Math.min(yNow, ...hy), yNow + 45);
+    if (!calcCfg.rf.idx || calcCfg.rf.idx < C.startIdx) calcCfg.rf.idx = C.startIdx + 1;
+    myFill('rf', calcCfg.rf.idx, yNow, yNow + 30);
+    $$('[data-action="rfMode"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === calcCfg.rf.mode)));
+    $$('[data-rf]').forEach((el) => el.classList.toggle('hidden', el.dataset.rf !== calcCfg.rf.mode));
+    const ty = new Date().getFullYear();
+    dmyFill('peB', calcCfg.pe.birth, ty - 70, ty - 18);
+    dmyFill('peS', calcCfg.pe.start, ty - 50, ty);
+    $$('[data-action="peGpf"]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === !!calcCfg.pe.gpf)));
+    $$('[data-pe="gpf"]').forEach((el) => el.classList.toggle('hidden', !calcCfg.pe.gpf));
+  }
+  function renderCalc() {
+    if (!calcActive()) return;
+    if (calcCfg.tool === 'project') renderProject();
+    else if (calcCfg.tool === 'refi') renderRefi();
+    else renderPension();
+  }
+  function setCalcTool(t) {
+    calcCfg.tool = ['project', 'refi', 'pension'].includes(t) ? t : 'project';
+    saveCalc(); renderCalcInputs(); renderCalc();
+  }
+  ['pj', 'rf'].forEach((p) => ['M', 'Y'].forEach((x) => $(`#${p}${x}`).addEventListener('change', () => { calcCfg[p].idx = myRead(p); saveCalc(); renderCalc(); })));
+  [['peB', 'birth'], ['peS', 'start']].forEach(([p, key]) => ['D', 'M', 'Y'].forEach((x) => $(`#${p}${x}`).addEventListener('change', () => { calcCfg.pe[key] = dmyRead(p); saveCalc(); renderCalc(); })));
+  ['input', 'change'].forEach((evt) => document.addEventListener(evt, (e) => {
+    const el = e.target.closest && e.target.closest('[data-cbind]');
+    if (!el) return;
+    const v = el.type === 'checkbox' ? el.checked : el.dataset.type === 'text' ? el.value : n(el.value);
+    setPath(calcCfg, el.dataset.cbind, v);
+    saveCalc(); renderCalc();
+  }));
+
+  // ---------- 1) ยอดคงเหลือ ณ เดือน/ปี ----------
+  function renderProject() {
+    const C = lastCalc || compute(state), cfg = calcCfg.pj, idx = cfg.idx, now = C.startIdx;
+    const ex = { house: n(cfg.extraHouse), dorm: n(cfg.extraDorm) };
+    // ปุ่มลัด
+    const ends = ['house', 'dorm'].map((k) => planPeriods(k)).flat().map((p) => p.e - 1).filter((e) => e > now);
+    const chips = [[now + 6, '+6 เดือน'], [now + 12, '+1 ปี'], [now + 36, '+3 ปี'], [now + 60, '+5 ปี'], [now + 120, '+10 ปี']];
+    if (ends.length) chips.push([Math.max(...ends), 'จบโครงการประนอม']);
+    const ret = pensionDates();
+    if (ret && ret.exitIdx > now) chips.push([ret.exitIdx, 'วันเกษียณ']);
+    $('#pjChips').innerHTML = chips.map(([i, l]) => `<button class="chip-btn${i === idx ? ' on' : ''}" data-action="pjJump" data-idx="${i}">${l}</button>`).join('');
+    $('#pjBasis').textContent = `คำนวณจากรอบปัจจุบัน ${idxLong(now)} ${state.restructure.enabled ? '· ตามแผนประนอมหนี้ที่ตั้งไว้ แล้วผ่อนต่อด้วยค่างวดช่วงสุดท้าย' : '· ตามยอดจ่ายตัดต้น/ตัดดอกของรอบปัจจุบัน'} · เดือนในอดีตแสดงยอดจริงจากประวัติ`;
+    const box = $('#pjResult');
+
+    let acc = {}, kind;
+    if (idx < now) {
+      const rec = state.history.find((h) => isoToIdx(h.date) === idx);
+      if (!rec) { box.innerHTML = `<div class="empty">ไม่มีประวัติการผ่อนของเดือน ${idxLong(idx)} — เลือกเดือนที่บันทึกไว้ หรือเดือนตั้งแต่ ${idxLong(now)} เป็นต้นไป</div>`; return; }
+      kind = 'hist';
+      ['house', 'dorm'].forEach((k) => { const a = rec[k]; acc[k] = { P: Math.max(0, a.principal - a.payPrincipal), I: Math.max(0, a.interest - a.payInterest), pay: a.payPrincipal + a.payInterest, rows: [] }; });
+    } else if (idx === now) {
+      kind = 'now';
+      ['house', 'dorm'].forEach((k) => { acc[k] = { P: C.acc[k].remP, I: C.acc[k].remI, pay: C.acc[k].pay, rows: [] }; });
+    } else {
+      kind = 'proj';
+      ['house', 'dorm'].forEach((k) => { acc[k] = ledger(k, idx, ex[k]); });
+    }
+    const P = acc.house.P + acc.dorm.P, I = acc.house.I + acc.dorm.I;
+    const badge = { hist: ['good', 'ยอดจริงจากประวัติ'], now: ['good', 'รอบปัจจุบัน'], proj: ['gold', 'คาดการณ์'] }[kind];
+    const ahead = idx > now ? `อีก ${duration(idx - now)} จากรอบปัจจุบัน` : idx < now ? `ย้อนหลัง ${duration(now - idx)}` : 'หลังหักจ่ายรอบนี้';
+    let html = `<div class="card calc-sum">
+      <div class="card-title"><svg class="i"><use href="#i-flag"/></svg>ยอดคงเหลือ ณ ${idxLong(idx)}<span class="spacer"></span><span class="chip ${badge[0]}">${badge[1]}</span></div>
+      <div class="eyebrow" style="text-transform:none;letter-spacing:0">ยอดปิดบัญชีโดยประมาณ (เงินต้น + ดอกเบี้ยค้าง) ทั้ง 2 บัญชี</div>
+      <div class="calc-big num"><span class="cur">฿</span>${fmt(P + I)}</div>
+      <div class="muted" style="font-size:13px;margin-bottom:16px">${ahead}</div>
+      <div class="compare">
+        <div class="stat"><div class="eyebrow">เงินต้นคงเหลือรวม</div><div class="v num">${baht(P)}</div><div class="s">${P <= C.totalRemP ? 'ลดลง' : 'เพิ่มขึ้น'} ${baht(Math.abs(C.totalRemP - P), 0)} จากรอบปัจจุบัน</div></div>
+        <div class="stat"><div class="eyebrow">ดอกเบี้ยค้างรวม</div><div class="v num c-warn">${baht(I)}</div><div class="s">${I >= C.totalRemI ? 'เพิ่มขึ้น' : 'ลดลง'} ${baht(Math.abs(I - C.totalRemI), 0)} จากรอบปัจจุบัน</div></div>
+        <div class="stat"><div class="eyebrow">${kind === 'proj' ? 'จ่ายสะสมถึงเดือนนั้น' : 'ยอดจ่ายเดือนนั้น'}</div><div class="v num c-good">${kind === 'proj' ? baht(acc.house.cumP + acc.house.cumI + acc.dorm.cumP + acc.dorm.cumI, 0) : baht(acc.house.pay + acc.dorm.pay, 0)}</div><div class="s">${kind === 'proj' ? `ตัดต้น ${fmt(acc.house.cumP + acc.dorm.cumP, 0)} · ตัดดอก ${fmt(acc.house.cumI + acc.dorm.cumI, 0)}` : 'รวม 2 บัญชี'}</div></div>
+      </div></div>`;
+
+    html += `<div class="grid g-2">${['house', 'dorm'].map((k) => {
+      const a = acc[k];
+      const extraRow = kind === 'proj' ? `<div class="kv"><span>ค่างวดเดือนนั้น</span><span class="num c-good">${baht(a.pay, 0)}</span></div>
+        <div class="kv"><span>จ่ายสะสม (ต้น / ดอก)</span><span class="num">${fmt(a.cumP, 0)} / ${fmt(a.cumI, 0)}</span></div>
+        <div class="kv"><span>เงินต้นหมดเมื่อ</span><span>${a.paidOffIdx != null ? idxLong(a.paidOffIdx) : 'หลังเดือนที่เลือก'}</span></div>` : `<div class="kv"><span>ยอดจ่ายเดือนนั้น</span><span class="num c-good">${baht(a.pay, 0)}</span></div>`;
+      return `<div class="card acc-card ${k}">
+        <div class="acc-head"><div class="acc-ico ${k}"><svg class="i"><use href="#i-${k === 'house' ? 'home' : 'building'}"/></svg></div><div style="flex:1"><div class="acc-name">${ACC_TH[k]}</div><div class="acc-sub">${idxLong(idx)}${ex[k] && kind === 'proj' ? ` · โปะเพิ่ม ${baht(ex[k], 0)}/เดือน` : ''}</div></div><span class="chip ${k}">${state.current[k].rate}% ต่อปี</span></div>
+        <div class="eyebrow" style="text-transform:none;letter-spacing:0">เงินต้นคงเหลือ</div>
+        <div class="acc-amount num">${baht(a.P)}</div>
+        <div class="kv"><span>ดอกเบี้ยค้าง</span><span class="num c-warn">${baht(a.I)}</span></div>
+        <div class="kv"><span>ยอดปิดบัญชี (ต้น + ดอกค้าง)</span><span class="num strong c-gold">${baht(a.P + a.I)}</span></div>
+        ${extraRow}
+        ${kind === 'proj' && a.noPay ? `<div class="notice" style="margin-top:12px"><svg class="i i-sm"><use href="#i-alert"/></svg><div>มี ${a.noPay} เดือนที่ยังไม่มีค่างวด — กรอกยอดจ่ายตัดต้นในแท็บบันทึกงวด หรือตั้งค่างวดในแผนประนอม</div></div>` : ''}
+      </div>`;
+    }).join('')}</div>`;
+
+    if (kind === 'proj') {
+      const hm = new Map(acc.house.rows.map((r) => [r.idx, r])), dm = new Map(acc.dorm.rows.map((r) => [r.idx, r]));
+      const z = { toP: 0, toI: 0, pay: 0, P: 0, I: 0, per: false };
+      const lastH = acc.house.rows[acc.house.rows.length - 1] || z, lastD = acc.dorm.rows[acc.dorm.rows.length - 1] || z;
+      const rows = [];
+      for (let i = now + 1; i <= idx; i++) {
+        const h = hm.get(i) || { ...z, P: lastH.P, I: lastH.I }, d = dm.get(i) || { ...z, P: lastD.P, I: lastD.I };
+        rows.push(`<tr><td class="strong">${idxShort(i)}${h.per || d.per ? '<span class="tag">ประนอม</span>' : ''}</td>
+          <td class="r num two"><span>${fmt(h.pay, 0)}</span><span>${fmt(d.pay, 0)}</span></td>
+          <td class="r num two strong"><span>${fmt(h.P)}</span><span>${fmt(d.P)}</span></td>
+          <td class="r num two"><span>${fmt(h.I)}</span><span>${fmt(d.I)}</span></td>
+          <td class="r num strong">${fmt(h.P + h.I + d.P + d.I)}</td></tr>`);
+      }
+      html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-sheet"/></svg>ตารางคาดการณ์รายเดือน<span class="spacer"></span><span class="legend" style="font-weight:500"><span><i style="background:var(--house)"></i>บ้าน</span><span><i style="background:var(--dorm)"></i>หอ</span></span></div>
+        <div class="table-wrap scroll-y"><table><thead><tr><th>เดือน</th><th class="r">ค่างวด</th><th class="r">เงินต้นคงเหลือ</th><th class="r">ดอกเบี้ยค้าง</th><th class="r">รวมต้น + ดอกค้าง</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+        <p class="note">ช่วงโครงการประนอมหนี้: ค่างวดตัดเงินต้นทั้งจำนวน (ตามอัตราดอกเบี้ยพิเศษ) ส่วนดอกเบี้ยอัตราปกติยังเดินและพักไว้เป็น “ดอกเบี้ยค้าง” ตามที่ปรากฏในประวัติจริง — หากผ่อนครบตามเงื่อนไข ธนาคารอาจยกดอกเบี้ยที่พักไว้ให้ ควรสอบถาม ธอส. · ตัวเลขเป็นการประมาณรายเดือน ยอดจริงขึ้นกับจำนวนวันและวันที่ชำระ</p></div>`;
+    }
+    box.innerHTML = html;
+  }
+
+  // ---------- 2) รีเทนชั่น / รีไฟแนนซ์ ----------
+  const pmt = (L, ann, months) => { const r = ann / 1200; return months <= 0 ? L : r ? L * r / (1 - Math.pow(1 + r, -months)) : L / months; };
+  function amortize(L, r1, r2, pay) {
+    let bal = L, tot = 0, m = 0, int36 = 0, bal12 = 0, bal36 = 0;
+    const cum = [];
+    while (bal > 0.005 && m < 720) {
+      m++;
+      const it = bal * (m <= 36 ? r1 : r2) / 1200;
+      if (pay <= it + 0.005) return { ok: false, months: null, totalInt: null, int36: null, bal12: null, bal36: null, cum };
+      bal -= Math.min(bal, pay - it); tot += it; if (m <= 36) int36 += it;
+      cum.push(tot);
+      if (m === 12) bal12 = bal; if (m === 36) bal36 = bal;
+    }
+    return { ok: bal <= 0.005, months: m, totalInt: tot, int36, bal12, bal36, cum };
+  }
+  function renderRefi() {
+    const C = lastCalc || compute(state), cfg = calcCfg.rf, k = cfg.acc === 'dorm' ? 'dorm' : 'house';
+    const now = C.startIdx, idx = Math.max(now, cfg.idx), a = state.current[k], refi = cfg.mode === 'refinance';
+    const at = idx === now ? { P: C.acc[k].remP, I: C.acc[k].remI } : ledger(k, idx);
+    const P = at.P, I = at.I, L = P + (cfg.incInt ? I : 0);
+    const months = Math.max(1, Math.round(n(cfg.years) * 12));
+    const autoPay = Math.ceil(pmt(L, Math.max(n(cfg.r1), n(cfg.r2)), months) / 100) * 100;
+    const pay = n(cfg.pay) > 0 ? n(cfg.pay) : autoPay;
+    const neu = amortize(L, n(cfg.r1), n(cfg.r2), pay);
+    const base = amortize(L, n(a.rate), n(a.rate), pay);
+    const costItems = refi ? [
+      ['ค่าปรับไถ่ถอนก่อนกำหนด', P * n(cfg.penalty) / 100],
+      ['ค่าจดทะเบียนจำนอง', Math.min(200000, L * n(cfg.mortgage) / 100)],
+      ['ค่าอากรแสตมป์', Math.min(10000, L * n(cfg.stamp) / 100)],
+      ['ค่าประเมิน + อื่น ๆ', n(cfg.other)]
+    ] : [['ค่าธรรมเนียมรีเทนชั่น', L * n(cfg.fee) / 100]];
+    const cost = costItems.reduce((t, x) => t + x[1], 0);
+    const save36 = base.int36 != null && neu.int36 != null ? base.int36 - neu.int36 : null;
+    const net36 = save36 == null ? null : save36 - cost;
+    const saveAll = base.totalInt != null && neu.totalInt != null ? base.totalInt - neu.totalInt : null;
+    let be = null;
+    if (neu.ok && base.cum.length) for (let m = 1; m <= Math.max(base.cum.length, neu.cum.length); m++) {
+      const b = base.cum[Math.min(m, base.cum.length) - 1], x = neu.cum[Math.min(m, neu.cum.length) - 1];
+      if (b - x >= cost) { be = m; break; }
+    }
+    const ps = planPeriods(k), lastEnd = ps.length ? Math.max(...ps.map((p) => p.e)) : null;
+    const inProgram = lastEnd != null && idx < lastEnd;
+    const box = $('#rfResult');
+    if (L <= 0.005) { box.innerHTML = `<div class="empty">${ACC_TH[k]} ไม่มียอดหนี้คงเหลือ ณ ${idxLong(idx)}</div>`; return; }
+
+    const verdict = net36 == null ? ['bad', 'ค่างวดไม่พอจ่ายดอกเบี้ย'] : net36 > 0 ? ['good', `คุ้ม · ประหยัดสุทธิ ${baht(net36, 0)} ใน 3 ปี`] : ['bad', `ยังไม่คุ้มใน 3 ปี (ขาด ${baht(-net36, 0)})`];
+    let html = '';
+    if (inProgram) html += `<div class="notice bad"><svg class="i i-sm"><use href="#i-alert"/></svg><div><b>${ACC_TH[k]} ยังอยู่ในโครงการ “${esc(state.restructure[k].name || 'ประนอมหนี้')}” ถึง ${idxLong(lastEnd - 1)}</b> — หาก${refi ? 'รีไฟแนนซ์/ปิดบัญชี' : 'ขอเปลี่ยนเงื่อนไข'}ก่อนจบโครงการ อาจเสียสิทธิ์ยกดอกเบี้ยที่พักไว้ (ประมาณ ${baht(I, 0)}) และธนาคารอาจยังไม่รับพิจารณา ควรสอบถาม ธอส. ก่อน หรือเลือกเดือนหลังจบโครงการ</div></div>`;
+    html += `<div class="card calc-sum">
+      <div class="card-title"><svg class="i"><use href="#i-swap"/></svg>${refi ? 'รีไฟแนนซ์' : 'รีเทนชั่น'} ${ACC_TH[k]} · ${idxLong(idx)}<span class="spacer"></span><span class="chip ${verdict[0]}">${verdict[1]}</span></div>
+      <div class="eyebrow" style="text-transform:none;letter-spacing:0">${refi ? 'ยอดกู้ใหม่เพื่อปิดหนี้ ธอส.' : 'ยอดหนี้ที่ปรับอัตราดอกเบี้ยใหม่'}</div>
+      <div class="calc-big num"><span class="cur">฿</span>${fmt(L)}</div>
+      <div class="muted" style="font-size:13px;margin-bottom:16px">เงินต้น ${baht(P)}${cfg.incInt ? ` + ดอกเบี้ยค้าง ${baht(I)}` : ` · ไม่รวมดอกเบี้ยค้าง ${baht(I)}`} ${idx === now ? '(รอบปัจจุบัน)' : '(คาดการณ์)'}</div>
+      <div class="compare">
+        <div class="stat"><div class="eyebrow">ค่างวดใหม่</div><div class="v num c-good">${baht(pay, 0)}/เดือน</div><div class="s">${n(cfg.pay) > 0 ? 'ตามที่ระบุ' : `คำนวณจากผ่อน ${duration(months)}`}</div></div>
+        <div class="stat"><div class="eyebrow">ค่าใช้จ่ายในการทำ</div><div class="v num">${baht(cost, 0)}</div><div class="s">${costItems.filter((x) => x[1] > 0).map((x) => `${x[0]} ${fmt(x[1], 0)}`).join(' · ') || 'ไม่มีค่าใช้จ่าย'}</div></div>
+        <div class="stat"><div class="eyebrow">คุ้มทุนเมื่อ</div><div class="v num c-gold">${be ? `เดือนที่ ${be}` : '-'}</div><div class="s">${be ? `ประมาณ ${idxLong(idx + be)}` : 'ไม่คืนทุนตลอดสัญญา'}</div></div>
+      </div></div>`;
+    const tr = (l, x, y, cls = '') => `<tr><td class="strong">${l}</td><td class="r num">${x}</td><td class="r num strong ${cls}">${y}</td></tr>`;
+    const bv = (v) => (v == null ? '-' : baht(v, 0));
+    html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-trend"/></svg>ยอดจะเหลือเท่าไหร่ — เทียบดอกเบี้ยเดิม ${a.rate}% กับข้อเสนอใหม่</div>
+      <div class="table-wrap"><table><thead><tr><th>รายการ</th><th class="r">ดอกเบี้ยเดิม ${a.rate}%</th><th class="r">${refi ? 'รีไฟแนนซ์' : 'รีเทนชั่น'} ${cfg.r1}% → ${cfg.r2}%</th></tr></thead><tbody>
+        ${tr('ค่างวดต่อเดือน', baht(pay, 0), baht(pay, 0))}
+        ${tr(`ยอดคงเหลือหลัง 1 ปี (${idxShort(idx + 12)})`, bv(base.bal12), bv(neu.bal12), 'c-gold')}
+        ${tr(`ยอดคงเหลือหลัง 3 ปี (${idxShort(idx + 36)})`, bv(base.bal36), bv(neu.bal36), 'c-gold')}
+        ${tr('ดอกเบี้ยช่วง 3 ปีแรก', bv(base.int36), bv(neu.int36))}
+        ${tr('ดอกเบี้ยรวมตลอดสัญญา', bv(base.totalInt), bv(neu.totalInt))}
+        ${tr('ผ่อนหมดเมื่อ', base.months ? `${idxLong(idx + base.months)} (${duration(base.months)})` : 'ค่างวดไม่พอ', neu.months ? `${idxLong(idx + neu.months)} (${duration(neu.months)})` : 'ค่างวดไม่พอ', 'c-good')}
+        ${tr('ประหยัดดอกเบี้ย 3 ปี / ตลอดสัญญา', '', `${bv(save36)} / ${bv(saveAll)}`, 'c-good')}
+        ${tr('ประหยัดสุทธิ 3 ปี (หักค่าใช้จ่าย)', '', bv(net36), net36 > 0 ? 'c-good' : '')}
+      </tbody></table></div>
+      <p class="note">เปรียบเทียบด้วยยอดหนี้และค่างวดเท่ากัน · ดอกเบี้ยคิดแบบลดต้นลดดอกรายเดือน · ตัวเลขเป็นการประมาณ ยอดจริงตามใบเสนอและสัญญาของธนาคาร</p></div>`;
+    const steps = refi ? [
+      'ตรวจสอบสัญญาเดิมว่าครบระยะห้ามไถ่ถอนหรือยัง (ส่วนใหญ่ 3 ปีนับจากวันทำสัญญา) — ถ้ายังไม่ครบมักมีค่าปรับ 2–3% ของเงินต้น',
+      'ขอ “หนังสือรับรองยอดหนี้คงเหลือ” จาก ธอส. ให้ระบุเงินต้น ดอกเบี้ยค้าง และดอกเบี้ยที่พักไว้ตามโครงการ',
+      'ยื่นขอสินเชื่อรีไฟแนนซ์กับธนาคารใหม่ 2–3 แห่ง เทียบ “ดอกเบี้ยเฉลี่ย 3 ปี” ค่าใช้จ่าย และเงื่อนไขห้ามไถ่ถอนของสัญญาใหม่',
+      'เตรียมเอกสาร: บัตรประชาชน ทะเบียนบ้าน ทะเบียนสมรส (ถ้ามี) สลิปเงินเดือน/หนังสือรับรองเงินเดือน รายการเดินบัญชี 6 เดือน สำเนาโฉนดและสัญญากู้-จำนองเดิม ใบเสร็จค่างวด 6–12 เดือน',
+      'ธนาคารใหม่ประเมินราคาหลักประกันและอนุมัติวงเงิน (ควรครอบคลุมเงินต้น + ดอกเบี้ยค้าง + ค่าปรับ)',
+      'นัดวันโอนที่สำนักงานที่ดิน: ธนาคารใหม่ชำระหนี้ ธอส. → ไถ่ถอนจำนองเดิม และจดจำนองใหม่ในวันเดียวกัน (ค่าจดจำนอง 1% ของวงเงิน สูงสุด 200,000 บาท · อากรแสตมป์ 0.05% สูงสุด 10,000 บาท)',
+      'ยกเลิกการหักบัญชีค่างวดเดิมและประกันที่ผูกกับ ธอส. แล้วตั้งหักค่างวดกับธนาคารใหม่ — อย่าลืมบันทึกยอดใหม่ในแอปนี้'
+    ] : [
+      'ตรวจสอบว่าไม่มีค่างวดค้างชำระ และผ่อนครบระยะตามสัญญา/ประกาศของธนาคาร (โดยทั่วไป 3 ปีขึ้นไป หรือหลังจบอัตราดอกเบี้ยคงที่ช่วงแรก)',
+      'ติดต่อ ธอส. สาขาที่ทำสัญญา หรือ Call Center 02-645-9000 ขอข้อเสนอปรับลดอัตราดอกเบี้ย (รีเทนชั่น) — ถ้ามีข้อเสนอรีไฟแนนซ์จากธนาคารอื่นให้นำไปใช้ต่อรอง',
+      'เปรียบเทียบข้อเสนอ: ดอกเบี้ยเฉลี่ย 3 ปี ค่าธรรมเนียม และเงื่อนไขห้ามไถ่ถอนก่อนกำหนดของสัญญาใหม่ (ใส่ตัวเลขในเครื่องคำนวณนี้)',
+      'เตรียมเอกสาร: บัตรประชาชน ทะเบียนบ้าน สลิปเงินเดือนล่าสุด และสำเนาสัญญากู้เดิม',
+      'ลงนามบันทึกข้อตกลงเปลี่ยนแปลงอัตราดอกเบี้ย และชำระค่าธรรมเนียม — ไม่ต้องไถ่ถอนหรือจดจำนองใหม่',
+      'อัตราใหม่มีผลแล้ว อัปเดตอัตราดอกเบี้ยในแท็บบันทึกงวดของแอปนี้'
+    ];
+    html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-check"/></svg>ต้องทำอย่างไร — ขั้นตอน${refi ? 'รีไฟแนนซ์' : 'รีเทนชั่น'}</div>
+      <ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="notice info"><svg class="i i-sm"><use href="#i-sparkles"/></svg><div>${refi ? 'รีไฟแนนซ์คุ้มเมื่อดอกเบี้ยที่ประหยัดได้มากกว่าค่าใช้จ่ายภายใน 3 ปี และควรลองขอรีเทนชั่นกับ ธอส. ก่อนเสมอ เพราะแทบไม่มีค่าใช้จ่าย' : 'รีเทนชั่นไม่ต้องย้ายหลักประกันจึงมีค่าใช้จ่ายต่ำ เหมาะเมื่อข้อเสนอดอกเบี้ยใกล้เคียงการรีไฟแนนซ์ — กดแท็บรีไฟแนนซ์ด้านบนเพื่อเทียบ'}</div></div></div>`;
+    box.innerHTML = html;
+  }
+
+  // ---------- 3) บำนาญข้าราชการตำรวจ ----------
+  function pensionDates() {
+    const pe = calcCfg.pe;
+    if (!pe.birth) return null;
+    const [by, bm, bd] = pe.birth.split('-').map(Number);
+    // เกษียณ 30 ก.ย. ของปีงบประมาณที่อายุครบ 60 ปี (เกิด 2 ต.ค. เป็นต้นไป เลื่อนไปปีถัดไป)
+    const ry = (bm > 10 || (bm === 10 && bd >= 2)) ? by + 61 : by + 60;
+    const retire = `${ry}-09-30`;
+    const exit = n(pe.early) > 0 ? `${ry - Math.round(n(pe.early))}-09-30` : retire;
+    return { retire, exit, exitIdx: isoToIdx(exit) };
+  }
+  function renderPension() {
+    const pe = calcCfg.pe, box = $('#peResult');
+    const D = pensionDates();
+    if (!D || !pe.start || !(n(pe.salary) > 0 || n(pe.lastOverride) > 0)) {
+      box.innerHTML = `<div class="empty">กรอก <b>วันเกิด</b> <b>วันเริ่มรับราชการ</b> และ <b>เงินเดือนปัจจุบัน</b> เพื่อคำนวณบำนาญ</div>`; return;
+    }
+    if (pe.start >= D.exit) { box.innerHTML = `<div class="empty">วันเริ่มรับราชการต้องอยู่ก่อนวันออกจากราชการ (${thDate(D.exit)})</div>`; return; }
+    const early = n(pe.early) > 0, gpf = !!pe.gpf;
+    const svc = ymd(pe.start, isoAddDays(D.exit, 1));
+    const age = ymd(pe.birth, isoAddDays(D.exit, 1));
+    const dbl = Math.max(0, Math.round(n(pe.double)));
+    const realYears = svc.y + svc.m / 12 + svc.d / 360;
+    const totMonths = svc.y * 12 + svc.m + dbl + svc.d / 30;
+    // สมาชิก กบข.: นับเศษเดือน/12 เศษวัน/360 · ไม่เป็นสมาชิก: เศษของปีถึง 6 เดือนนับเป็น 1 ปี
+    const T = gpf ? totMonths / 12 : Math.floor(totMonths / 12) + ((totMonths % 12) >= 6 ? 1 : 0);
+    // ประมาณเงินเดือน: ขึ้นปีละครั้งทุก 1 ต.ค. ไม่เกินเพดาน
+    const nowIdx = isoToIdx(todayISO()), g = n(pe.raise) / 100, cap = n(pe.cap) > 0 ? n(pe.cap) : Infinity;
+    const octs = (i0, i1) => { let c = 0; for (let i = Math.min(i0, i1) + 1; i <= Math.max(i0, i1); i++) if (((i % 12) + 12) % 12 === 9) c++; return i1 >= i0 ? c : -c; };
+    const sal = (i) => Math.min(cap, n(pe.salary) * Math.pow(1 + g, octs(nowIdx, i)));
+    const svcMonths = Math.max(1, Math.min(60, svc.y * 12 + svc.m + (svc.d > 0 ? 1 : 0)));
+    const estLast = n(pe.salary) > 0 ? sal(D.exitIdx) : 0;
+    let estAvg = 0; for (let i = 0; i < svcMonths; i++) estAvg += n(pe.salary) > 0 ? sal(D.exitIdx - i) : 0; estAvg /= svcMonths;
+    const last = n(pe.lastOverride) > 0 ? n(pe.lastOverride) : estLast;
+    const avg = gpf ? (n(pe.avgOverride) > 0 ? n(pe.avgOverride) : (n(pe.salary) > 0 ? estAvg : last)) : last;
+    const base = gpf ? avg : last;
+    const raw = base * T / 50, capV = gpf ? avg * 0.7 : last;
+    const pension = Math.min(raw, capV), capped = raw > capV + 0.005;
+    const lump = last * T;
+    const eligPension = early ? realYears + dbl / 12 >= 25 : realYears + dbl / 12 >= 10;
+    const live = Math.min(500000, pension * 15);
+    const tranche = [Math.min(live, 200000), Math.max(0, Math.min(live, 400000) - 200000), Math.max(0, live - 400000)];
+    const heir = Math.max(0, pension * 30 - live);
+    const bePoint = pension > 0 ? lump / (pension * 12) : null;
+    const ageExit = age.y + age.m / 12;
+
+    let html = '';
+    if (!eligPension) html += `<div class="notice bad"><svg class="i i-sm"><use href="#i-alert"/></svg><div>${early ? 'ออกก่อนเกษียณต้องมีเวลาราชการตั้งแต่ 25 ปีขึ้นไปจึงมีสิทธิ์รับบำนาญ (เหตุรับราชการนาน)' : 'เวลาราชการต่ำกว่า 10 ปี ไม่มีสิทธิ์รับบำนาญ'} — ตัวเลขบำนาญด้านล่างแสดงเพื่อเปรียบเทียบเท่านั้น สิทธิ์ที่ได้จริงขึ้นกับเหตุออกจากราชการ</div></div>`;
+    html += `<div class="card calc-sum">
+      <div class="card-title"><svg class="i"><use href="#i-shield"/></svg>บำนาญโดยประมาณ<span class="spacer"></span><span class="chip ${gpf ? 'gold' : ''}">${gpf ? 'สมาชิก กบข.' : 'ไม่เป็นสมาชิก กบข.'}</span></div>
+      <div class="calc-big num"><span class="cur">฿</span>${fmt(pension)}<span class="muted" style="font-size:15px;font-family:var(--font)"> /เดือน</span></div>
+      <div class="muted" style="font-size:13px;margin-bottom:16px">${early ? 'ออกจากราชการ' : 'เกษียณอายุราชการ'} ${thDate(D.exit)} · อายุ ${age.y} ปี ${age.m} เดือน${capped ? ` · ชนเพดาน ${gpf ? '70% ของเงินเดือนเฉลี่ย' : 'เงินเดือนเดือนสุดท้าย'}` : ''}</div>
+      <div class="compare">
+        <div class="stat"><div class="eyebrow">เวลาราชการ (นับจริง)</div><div class="v num">${ymdText(svc)}</div><div class="s">${dbl ? `+ ทวีคูณ ${dbl} เดือน · ` : ''}ใช้คำนวณ ${gpf ? T.toFixed(4) : T} ปี</div></div>
+        <div class="stat"><div class="eyebrow">เงินเดือนเดือนสุดท้าย</div><div class="v num">${baht(last, 0)}</div><div class="s">${n(pe.lastOverride) > 0 ? 'ตามที่ระบุ' : `ประมาณจาก ${baht(n(pe.salary), 0)} ขึ้นปีละ ${n(pe.raise)}%${cap < Infinity ? ` เพดาน ${fmt(cap, 0)}` : ''}`}</div></div>
+        <div class="stat"><div class="eyebrow">${gpf ? 'เงินเดือนเฉลี่ย 60 เดือนสุดท้าย' : 'ฐานคำนวณ'}</div><div class="v num">${baht(base, 0)}</div><div class="s">${gpf ? (n(pe.avgOverride) > 0 ? 'ตามที่ระบุ' : `เฉลี่ย ${svcMonths} เดือนก่อนออก`) : 'เงินเดือนเดือนสุดท้าย'}</div></div>
+      </div>
+      <div class="formula"><b>สูตร:</b> ${gpf ? `บำนาญ = เงินเดือนเฉลี่ย 60 เดือน × เวลาราชการ ÷ 50 (ไม่เกิน 70% ของเงินเดือนเฉลี่ย)<br>= ${fmt(avg, 0)} × ${T.toFixed(4)} ÷ 50 = ${fmt(raw)} ${capped ? `→ เพดาน ${fmt(capV)}` : ''}` : `บำนาญ = เงินเดือนเดือนสุดท้าย × เวลาราชการ ÷ 50 (ไม่เกินเงินเดือนเดือนสุดท้าย)<br>= ${fmt(last, 0)} × ${T} ÷ 50 = ${fmt(raw)} ${capped ? `→ เพดาน ${fmt(capV)}` : ''}`}</div>
+    </div>`;
+    html += `<div class="grid g-2">
+      <div class="card"><div class="card-title"><svg class="i"><use href="#i-calendar"/></svg>ทางเลือก ก: รับบำนาญรายเดือน</div>
+        <div class="acc-amount num">${baht(pension)} <span class="muted" style="font-size:14px;font-family:var(--font)">/เดือน</span></div>
+        <div class="kv"><span>ต่อปี</span><span class="num">${baht(pension * 12, 0)}</span></div>
+        <div class="kv"><span>บำเหน็จดำรงชีพ (15 เท่า ไม่เกิน 500,000)</span><span class="num c-good">${baht(live, 0)}</span></div>
+        <div class="kv"><span>· รับเมื่อออกจากราชการ (ไม่เกิน 200,000)</span><span class="num">${baht(tranche[0], 0)}</span></div>
+        <div class="kv"><span>· เพิ่มเมื่ออายุ 65 ปี (รวมไม่เกิน 400,000)</span><span class="num">${baht(tranche[1], 0)}</span></div>
+        <div class="kv"><span>· เพิ่มเมื่ออายุ 70 ปี (รวมไม่เกิน 500,000)</span><span class="num">${baht(tranche[2], 0)}</span></div>
+        <div class="kv"><span>บำเหน็จตกทอดแก่ทายาท (30 เท่า หักดำรงชีพ)</span><span class="num">${baht(heir, 0)}</span></div>
+        ${gpf && n(pe.gpfFund) > 0 ? `<div class="kv"><span>เงิน กบข. + ดำรงชีพงวดแรก</span><span class="num strong c-gold">${baht(n(pe.gpfFund) + tranche[0], 0)}</span></div>` : ''}
+      </div>
+      <div class="card"><div class="card-title"><svg class="i"><use href="#i-download"/></svg>ทางเลือก ข: รับบำเหน็จก้อนเดียว</div>
+        <div class="acc-amount num">${baht(lump, 0)}</div>
+        <div class="kv"><span>สูตร</span><span class="num">${fmt(last, 0)} × ${gpf ? T.toFixed(2) : T} ปี</span></div>
+        ${gpf && n(pe.gpfFund) > 0 ? `<div class="kv"><span>รวมเงิน กบข.</span><span class="num strong">${baht(lump + n(pe.gpfFund), 0)}</span></div>` : ''}
+        <div class="kv"><span>บำนาญสะสมเท่าบำเหน็จใน</span><span class="num c-gold">${bePoint ? `${bePoint.toFixed(1)} ปี (อายุ ≈ ${Math.floor(ageExit + bePoint)} ปี)` : '-'}</span></div>
+        <p class="note">ถ้าคาดว่าจะรับบำนาญนานกว่า ${bePoint ? bePoint.toFixed(1) : '-'} ปี การเลือกรับบำนาญได้เงินรวมมากกว่า และยังได้บำเหน็จดำรงชีพกับสิทธิรักษาพยาบาลต่อเนื่อง</p>
+      </div></div>`;
+    // เชื่อมกับหนี้ ธอส.
+    const C = lastCalc || compute(state);
+    if (D.exitIdx > C.startIdx) {
+      const H = ledger('house', D.exitIdx), Dm = ledger('dorm', D.exitIdx);
+      const P = H.P + Dm.P, I = H.I + Dm.I, pay = H.pay + Dm.pay;
+      const ratio = pension > 0 ? pay / pension * 100 : 0;
+      html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-home"/></svg>หนี้ ธอส. ตอนออกจากราชการ (${idxLong(D.exitIdx)})</div>
+        <div class="compare">
+          <div class="stat"><div class="eyebrow">เงินต้นคงเหลือ (บ้าน + หอ)</div><div class="v num">${baht(P, 0)}</div><div class="s">ดอกเบี้ยค้าง ${baht(I, 0)}</div></div>
+          <div class="stat"><div class="eyebrow">ค่างวดเดือนนั้น</div><div class="v num">${baht(pay, 0)}</div><div class="s">${pension > 0 ? `คิดเป็น ${ratio.toFixed(0)}% ของบำนาญ` : '-'}</div></div>
+          <div class="stat"><div class="eyebrow">บำนาญหลังหักค่างวด</div><div class="v num ${pension - pay >= 0 ? 'good' : ''}">${baht(pension - pay, 0)}</div><div class="s">${P + I <= 0.005 ? 'ปลอดหนี้ก่อนเกษียณ' : ratio > 40 ? 'ภาระสูง — พิจารณาโปะหรือรีไฟแนนซ์ก่อนเกษียณ' : 'อยู่ในระดับจัดการได้'}</div></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-line btn-sm" data-action="pjJump" data-idx="${D.exitIdx}" data-go="1"><svg class="i i-sm"><use href="#i-calendar"/></svg>ดูรายละเอียดยอดหนี้ ณ วันเกษียณ</button></div></div>`;
+    }
+    html += `<div class="card"><div class="card-title"><svg class="i"><use href="#i-alert"/></svg>หมายเหตุและวิธีตรวจสอบ</div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-2);line-height:1.7">
+        <li>ข้าราชการตำรวจเกษียณเมื่อสิ้นปีงบประมาณ (30 ก.ย.) ที่อายุครบ 60 ปี — ผู้เกิด 2 ต.ค. เป็นต้นไปเกษียณในปีถัดไป</li>
+        <li>ใช้สูตรตาม พ.ร.บ.บำเหน็จบำนาญข้าราชการ และ พ.ร.บ.กองทุนบำเหน็จบำนาญข้าราชการ (กบข.) ซึ่งใช้กับข้าราชการตำรวจเช่นเดียวกับข้าราชการพลเรือน</li>
+        <li>เวลาทวีคูณ (เช่น ปฏิบัติหน้าที่ในพื้นที่ประกาศกฎอัยการศึก) ให้กรอกเป็นจำนวนเดือนตามที่บันทึกใน ก.พ.7 / ทะเบียนประวัติ</li>
+        <li>เงินเดือนช่วงท้าย (เลื่อนยศ/เลื่อนขั้นก่อนเกษียณ) มีผลมาก — หากทราบตัวเลขจริงให้กรอกในช่อง “ระบุเองแทนค่าประมาณ”</li>
+        <li>ไม่รวมเงินช่วยค่าครองชีพผู้รับเบี้ยหวัดบำนาญ (ช.ค.บ.) และเงินเพิ่มอื่น · ยอดจริงตรวจสอบกับงานบำเหน็จบำนาญของหน่วยต้นสังกัด หรือ กบข. โทร 1179</li>
+      </ul></div>`;
+    box.innerHTML = html;
+  }
+
   /* ================= Toasts ================= */
   function toast({ title, lines = [], type = 'success', action = null, timeout = 5500 }) {
     const el = document.createElement('div');
@@ -2087,7 +2631,7 @@ function readLog_(n) {
   document.addEventListener('click', (e) => { if (!e.target.closest('#menu') && !e.target.closest('#menuBtn')) closeMenu(); });
 
   /* ================= Tabs ================= */
-  const TABS = ['overview', 'record', 'restructure', 'report'];
+  const TABS = ['overview', 'record', 'restructure', 'report', 'calc'];
   function moveInk() {
     $$('.tabs, .tabbar').forEach((nav) => {
       const ink = nav.querySelector('.tab-ink'), t = nav.querySelector('.tab[aria-selected="true"]');
@@ -2098,7 +2642,7 @@ function readLog_(n) {
   window.addEventListener('resize', () => requestAnimationFrame(moveInk));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
   function setTab(name, push = true) {
-    if (!['overview', 'record', 'restructure', 'report'].includes(name)) name = 'overview';
+    if (!TABS.includes(name)) name = 'overview';
     $$('.panel').forEach((p) => {
       const act = p.id === 'tab-' + name;
       if (act && !p.classList.contains('active') && !reduceMotion) { p.classList.add('enter'); clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove('enter'), 1000); }
@@ -2109,6 +2653,7 @@ function readLog_(n) {
     ls.set(K.tab, name);
     if (push && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     if (name === 'overview' && chart) chart.resize();
+    if (name === 'calc') { renderCalcInputs(); renderCalc(); }
   }
 
   /* ================= Theme ================= */
@@ -2710,6 +3255,15 @@ function readLog_(n) {
       state.history = []; onChange(); flush();
     },
     saveRecord: (btn) => saveRecord(btn),
+    calcTool: (btn) => { haptic(); setCalcTool(btn.dataset.calc); },
+    openCalc: (btn) => { closeMenu(); calcCfg.tool = btn.dataset.calc; saveCalc(); setTab('calc'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+    rfMode: (btn) => { calcCfg.rf.mode = btn.dataset.mode; saveCalc(); renderCalcInputs(); renderCalc(); haptic(); },
+    peGpf: (btn) => { calcCfg.pe.gpf = btn.dataset.v === '1'; saveCalc(); renderCalcInputs(); renderCalc(); haptic(); },
+    pjJump: (btn) => {
+      calcCfg.pj.idx = +btn.dataset.idx; saveCalc(); haptic();
+      if (btn.dataset.go) { setCalcTool('project'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      renderCalcInputs(); renderCalc();
+    },
     addPeriod: (btn) => {
       const acc = btn.dataset.acc;
       const d = new Date();
@@ -2775,6 +3329,10 @@ function readLog_(n) {
     { g: 'ไปที่', icon: 'pen', label: 'บันทึกงวด', k: '2', kw: 'record input', run: () => setTab('record') },
     { g: 'ไปที่', icon: 'layers', label: 'ประนอมหนี้', k: '3', kw: 'restructure คุณสู้เราช่วย', run: () => setTab('restructure') },
     { g: 'ไปที่', icon: 'file', label: 'รายงาน', k: '4', kw: 'report history ประวัติ', run: () => setTab('report') },
+    { g: 'ไปที่', icon: 'calc', label: 'เครื่องคำนวณ', k: '5', kw: 'calculator คำนวณ', run: () => setTab('calc') },
+    { g: 'เครื่องคำนวณ', icon: 'calendar', label: 'ยอดคงเหลือ ณ เดือน/ปี', kw: 'projection balance forecast คาดการณ์ ยอดเหลือ', run: () => actions.openCalc({ dataset: { calc: 'project' } }) },
+    { g: 'เครื่องคำนวณ', icon: 'swap', label: 'รีเทนชั่น / รีไฟแนนซ์', kw: 'retention refinance รีไฟ ลดดอกเบี้ย', run: () => actions.openCalc({ dataset: { calc: 'refi' } }) },
+    { g: 'เครื่องคำนวณ', icon: 'shield', label: 'บำนาญข้าราชการตำรวจ', kw: 'pension police บำเหน็จ เกษียณ กบข', run: () => actions.openCalc({ dataset: { calc: 'pension' } }) },
     { g: 'คำสั่ง', icon: 'save', label: 'บันทึกรอบเดือนนี้', k: MOD + 'S', kw: 'save', run: () => saveRecord() },
     { g: 'คำสั่ง', icon: 'refresh', label: 'รีเฟรชข้อมูล', k: 'R', kw: 'refresh sync ซิงค์', run: () => actions.refresh() },
     { g: 'คำสั่ง', icon: 'image', label: 'ส่งออกภาพสรุป (รูปภาพ)', kw: 'image png picture share รูป ภาพ export', run: exportImage },
@@ -2815,7 +3373,7 @@ function readLog_(n) {
     if (mod && key === 's') { e.preventDefault(); saveRecord(); return; }
     const typing = e.target.closest && e.target.closest('input,select,textarea');
     if (typing || mod || e.altKey || $('.overlay.open')) return;
-    if (['1', '2', '3', '4'].includes(e.key)) setTab(TABS[+e.key - 1]);
+    if (['1', '2', '3', '4', '5'].includes(e.key)) setTab(TABS[+e.key - 1]);
     else if (key === 'r') actions.refresh();
     else if (key === 't') actions.theme();
     else if (e.key === '/' || e.key === '?') { e.preventDefault(); openPalette(); }
@@ -2844,7 +3402,7 @@ function readLog_(n) {
     $('main').addEventListener('touchstart', (e) => {
       const t = e.touches[0];
       // ข้ามบริเวณที่เลื่อนแนวนอนเองได้ และขอบซ้ายที่ใช้ปัดย้อนกลับของ Safari
-      if (e.touches.length > 1 || t.clientX < 24 || e.target.closest('.table-wrap,.chart-box,.tl-track,input,select,textarea,.seg,.overlay')) { x0 = null; return; }
+      if (e.touches.length > 1 || t.clientX < 24 || e.target.closest('.table-wrap,.chart-box,.tl-track,input,select,textarea,.seg,.overlay,.calc-nav,.chips-row')) { x0 = null; return; }
       x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
     }, { passive: true });
     $('main').addEventListener('touchend', (e) => {
